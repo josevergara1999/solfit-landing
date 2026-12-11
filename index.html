@@ -1,640 +1,789 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b503c">
-<title>SOLFIT | Entrenamiento con método · Presencial, online y cursos · Las Trancas</title>
-<meta name="description" content="Entrena con sistema en SOLFIT: gimnasio en Las Trancas, entrenamiento online y cursos. Planes mensuales y pases diarios.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SOLFIT | Deja de improvisar. Entrena con sistema.">
-<meta property="og:description" content="Entrenamiento con método: en el gimnasio, online o a tu ritmo con cursos.">
-<meta property="og:locale" content="es_CL">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HealthClub","name":"SOLFIT","description":"Gimnasio y entrenamiento online con método.","areaServed":"Las Trancas","sameAs":["https://instagram.com/solfitgym"]}
-</script>
+<title>Solfit Gym · Las Trancas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-:root{
-  /* Paleta tomada del logo SOLFIT. José puede ajustar solo estas variables */
-  --green:#1b503c; --green-dark:#0f2f23; --green-2:#256a4e; --sage:#7da57a; --sage-light:#e6efe4;
-  --orange:#f7941d; --orange-dark:#d97706; --orange-text:#7a3d00;
-  --bg:#ffffff; --bg-alt:#f3f7f2; --text:#14211b; --muted:#43524a; --line:#d5e0d3;
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --radius:18px; --max:1120px; --shadow:0 14px 34px rgba(15,47,35,.14);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;font-family:var(--font);font-size:16px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-text-size-adjust:100%}
-img,svg{max-width:100%;display:block}
-a{color:inherit}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-section{padding:80px 0}
-section.alt{background:var(--bg-alt)}
-section.dark{background:linear-gradient(160deg,var(--green-dark),var(--green));color:#fff}
-h1,h2,h3{line-height:1.1;margin:0 0 12px;letter-spacing:-.02em}
-h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:900}
-h2{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800}
-h3{font-size:1.2rem}
-.eyebrow{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--green-2);margin-bottom:10px}
-.dark .eyebrow,.hero .eyebrow{color:var(--orange)}
-.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
-.dark .lead,.hero .lead{color:#d6e6dc}
-.sec-head{margin-bottom:34px}
-.hl{color:var(--orange)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--orange);background:var(--orange);color:#201000;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .15s,background .15s,box-shadow .15s}
-.btn:hover{background:var(--orange-dark);border-color:var(--orange-dark);transform:translateY(-2px);box-shadow:var(--shadow)}
-.btn.ghost{background:transparent;color:var(--green);border-color:var(--green)}
-.btn.ghost:hover{background:var(--green);color:#fff}
-.hero .btn.ghost,.dark .btn.ghost{color:#fff;border-color:#fff}
-.hero .btn.ghost:hover,.dark .btn.ghost:hover{background:#fff;color:var(--green)}
-.btn.sm{min-height:42px;padding:8px 18px}
-.btn.big{min-height:56px;padding:14px 34px;font-size:1.1rem}
-.pulse{animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(247,148,29,.6)}70%{box-shadow:0 0 0 16px rgba(247,148,29,0)}100%{box-shadow:0 0 0 0 rgba(247,148,29,0)}}
-.grid{display:grid;gap:20px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .2s,box-shadow .2s,border-color .2s}
-.card.lift:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--sage)}
-.price{font-size:2.1rem;font-weight:900;letter-spacing:-.02em;color:var(--green)}
-.price small{font-size:.9rem;font-weight:600;color:var(--muted)}
-.sol{background:#fff3a3;color:#222;padding:1px 6px;border-radius:4px;font-size:.9em}
-.pill{display:inline-block;background:#ffe9cc;color:var(--orange-text);font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:999px}
-.icon{width:48px;height:48px;border-radius:14px;background:var(--sage-light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:14px}
-.demo-tag{display:inline-block;background:#fff3a3;color:#222;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:4px}
+  :root{
+    /* Color: sistema Solfit 60/30/10 */
+    --c-bg:#0B1A1F; --c-bg-deep:#07141A;
+    --c-secondary:#4FA3AB;
+    --c-accent:#62C6CB; --c-accent-2:#9BE0E3; --c-on-accent:#06181D;
+    --c-cream:#EEF6F7; --c-text:#EEF6F7;
+    --c-muted:#8FAEB5;
+    --c-surface:#11262D;
+    --c-surface-2:#16343A;
+    --c-border:#1C363E;
+    --c-success:#6BD39A; --c-danger:#F27D72;
+    /* Tipografía */
+    --f-display:"Barlow Condensed",Impact,system-ui,sans-serif;
+    --f-body:"Inter",system-ui,-apple-system,sans-serif;
+    --fs-display:clamp(3rem,11vw + .5rem,7.5rem);
+    --fs-h2:clamp(2.25rem,7vw + .5rem,4.5rem);
+    --fs-h3:clamp(1.4rem,2vw + 1rem,2rem);
+    --fs-body:clamp(1.0625rem,.3vw + 1rem,1.1875rem);
+    --fs-label:.8125rem;
+    /* Espacio */
+    --s-1:.5rem; --s-2:.75rem; --s-3:1rem; --s-4:1.5rem; --s-5:2rem; --s-6:3rem; --s-7:4rem; --s-8:6rem;
+    --section-y:clamp(4.5rem,12vw,9rem);
+    --gutter:clamp(1.25rem,5vw,4rem);
+    --container:1240px;
+    /* Forma y movimiento */
+    --r-md:16px; --r-lg:28px; --r-full:999px;
+    --ease:cubic-bezier(.22,1,.36,1); --t-fast:.2s; --t-base:.5s; --t-slow:.9s;
+    --z-header:50; --z-menu:80; --z-bar:60; --z-wa:65; --z-drawer:90; --z-toast:100;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--c-bg);color:var(--c-text);font:400 var(--fs-body)/1.6 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img,video{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+  h1{font-size:var(--fs-display)} h2{font-size:var(--fs-h2)} h3{font-size:var(--fs-h3);line-height:1.05}
+  p{text-wrap:pretty;color:var(--c-muted)}
+  ::selection{background:var(--c-accent);color:var(--c-on-accent)}
+  .num{font-variant-numeric:tabular-nums}
+  .container{width:min(100% - 2*var(--gutter),var(--container));margin-inline:auto}
+  .section{padding-block:var(--section-y)}
+  .section--deep{background:var(--c-bg-deep)}
+  .section--light{background:var(--c-cream);color:var(--c-bg-deep)}
+  .section--light p{color:color-mix(in srgb,var(--c-bg-deep) 75%,transparent)}
+  .section--light .eyebrow{color:#17616B}
+  .section--light .plan .k{color:#17616B}
+  .section--light .plan .u{color:#0F7C85}
+  .section--light .pase .pp{color:#0F7C85}
+  .banner{background:var(--c-accent);color:var(--c-on-accent)}
+  .card{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r-lg)}
+  .eyebrow{font:600 var(--fs-label)/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--c-secondary);display:inline-block}
+  .lead{max-width:56ch}
+  .center{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .head{margin-bottom:var(--s-6)}
+  .head h2{margin-top:var(--s-2)}
 
-/* Header */
-.skip{position:absolute;left:-999px;top:8px;background:#000;color:#fff;padding:10px 16px;z-index:100;border-radius:8px}
-.skip:focus{left:8px}
-header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:16px;padding-top:8px;padding-bottom:8px}
-.logo{height:46px;width:auto}
-nav.main{display:flex;gap:20px;flex:1;margin-left:12px}
-nav.main a{text-decoration:none;font-weight:700;padding:8px 2px;border-bottom:2px solid transparent}
-nav.main a:hover{color:var(--green-2);border-color:var(--orange)}
-.hdr-btns{display:flex;gap:8px;margin-left:auto}
-.burger{display:none;background:none;border:2px solid var(--green);color:var(--green);border-radius:10px;width:46px;height:46px;font-size:1.3rem;cursor:pointer}
-#progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--orange)}
-@media(max-width:860px){
-  .burger{display:block;margin-left:auto}
-  .hdr-btns{display:none}
-  nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;gap:0;margin:0;padding:8px 20px 18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
-  nav.main.open{display:flex}
-  nav.main a{padding:14px 0;border-bottom:1px solid var(--line)}
-  nav.main .m-btns{display:flex;gap:10px;padding-top:14px}
-}
-@media(min-width:861px){nav.main .m-btns{display:none}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:56px;padding:0 1.75rem;border-radius:var(--r-full);font:600 1.0625rem/1 var(--f-body);text-decoration:none;cursor:pointer;border:none;transition:transform var(--t-fast) var(--ease),background var(--t-fast),box-shadow var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+  .btn--primary{background:var(--c-accent);color:var(--c-on-accent)}
+  .btn--ghost{background:transparent;border:1.5px solid color-mix(in srgb,var(--c-text) 30%,transparent);color:var(--c-text)}
+  .section--light .btn--ghost{border-color:color-mix(in srgb,var(--c-bg-deep) 30%,transparent);color:var(--c-bg-deep)}
+  .btn--sage{background:var(--c-secondary);color:var(--c-bg-deep)}
+  .btn--sm{min-height:46px;padding:0 1.1rem;font-size:.95rem}
+  .btn:active{transform:scale(.97)}
+  @media (hover:hover){
+    .btn--primary:hover{transform:translateY(-2px);background:var(--c-accent-2);box-shadow:0 10px 30px color-mix(in srgb,var(--c-accent) 35%,transparent)}
+    .btn--ghost:hover{border-color:var(--c-accent);color:var(--c-accent)}
+  }
+  :focus-visible{outline:3px solid var(--c-accent);outline-offset:3px}
+  @media (max-width:599px){.btn{width:100%}}
 
-/* Hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 100%,#2c7a57 0%,var(--green) 40%,var(--green-dark) 100%);color:#fff;padding:90px 0 80px}
-.hero .wrap{position:relative;z-index:2;display:grid;gap:40px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
-.sunrays{position:absolute;right:-120px;bottom:-260px;width:760px;height:760px;opacity:.22;z-index:1;animation:spin 120s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.badge-row span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.9rem;font-weight:600}
-.ph{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,#2c7a57,#0f2f23);min-height:320px;display:flex;align-items:flex-end;justify-content:flex-start;color:#fff}
-.ph svg.art{position:absolute;inset:0;width:100%;height:100%}
-.ph .cap{position:relative;z-index:2;padding:14px 16px;font-size:.8rem;background:linear-gradient(transparent,rgba(0,0,0,.65));width:100%}
-.ph img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.tilt{transition:transform .15s;will-change:transform}
+  /* ---------- header ---------- */
+  .hdr{position:fixed;top:0;left:0;right:0;z-index:var(--z-header);height:64px;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--gutter);background:color-mix(in srgb,var(--c-bg-deep) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);transition:transform var(--t-base) var(--ease)}
+  .hdr.hide{transform:translateY(-100%)}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand svg{height:34px;width:auto;display:block}
+  .brand b{font-family:var(--f-display);font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:.01em}
+  .brand b i{font-style:normal;color:var(--c-accent)}
+  .hdr-nav{display:none}
+  .hdr-right{display:flex;align-items:center;gap:14px}
+  .burger{width:48px;height:48px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;border:1px solid var(--c-border);border-radius:12px;cursor:pointer}
+  .burger span{display:block;width:22px;height:2px;background:var(--c-text);border-radius:2px;transition:transform var(--t-fast) var(--ease),opacity var(--t-fast)}
+  .menu[aria-expanded="true"] ~ *{}
+  @media (min-width:900px){
+    .hdr{height:72px}
+    .hdr-nav{display:flex;gap:28px;font:600 .95rem/1 var(--f-body)}
+    .hdr-nav a{color:var(--c-muted);text-decoration:none}
+    .hdr-nav a:hover{color:var(--c-text)}
+    .burger{display:none}
+  }
+  /* full-screen menu */
+  .overlay{position:fixed;inset:0;z-index:var(--z-menu);background:var(--c-bg-deep);display:flex;flex-direction:column;padding:88px var(--gutter) 40px;transform:translateY(-100%);transition:transform var(--t-base) var(--ease);visibility:hidden}
+  .overlay.open{transform:translateY(0);visibility:visible}
+  .overlay a{font-family:var(--f-display);font-weight:700;font-size:var(--fs-h2);text-transform:uppercase;text-decoration:none;color:var(--c-text);padding:10px 0;border-bottom:1px solid var(--c-border);opacity:0;transform:translateY(16px);transition:opacity var(--t-base) var(--ease),transform var(--t-base) var(--ease);transition-delay:calc(var(--i) * 60ms)}
+  .overlay.open a{opacity:1;transform:none}
+  .overlay a:hover{color:var(--c-accent)}
+  .overlay .btn{margin-top:auto;opacity:0;transition:opacity var(--t-base);transition-delay:.3s}
+  .overlay.open .btn{opacity:1}
+  .ovclose{position:absolute;top:16px;right:var(--gutter);width:48px;height:48px;background:transparent;border:1px solid var(--c-border);border-radius:12px;color:var(--c-text);font-size:22px;cursor:pointer}
 
-/* Cuenta regresiva y cupos */
-.launch{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center}
-.cd{display:flex;gap:12px;margin:18px 0}
-.cd div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 6px;min-width:74px;text-align:center}
-.cd strong{display:block;font-size:2rem;font-weight:900;color:var(--orange);font-variant-numeric:tabular-nums}
-.cd span{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em}
-.bar{height:12px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#ffc266);border-radius:999px;transition:width 1.4s ease}
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--c-bg-deep)}
+  .hero__media{position:absolute;inset:0;z-index:0}
+  .hero__media img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.8) contrast(1.05) brightness(.72);animation:slowzoom 16s var(--ease) forwards}
+  @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+  .hero__media::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 40%,transparent 26%,color-mix(in srgb,var(--c-bg-deep) 82%,transparent)),linear-gradient(to top,var(--c-bg-deep),transparent 74%),color-mix(in srgb,var(--c-bg) 22%,transparent)}
+  .hero__sun{position:absolute;top:12%;right:7%;width:128px;height:128px;z-index:1;opacity:.85;mix-blend-mode:screen;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero__in{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:100px}
+  .hero h1{margin:0 0 var(--s-4);max-width:15ch;font-size:clamp(2.15rem,7.4vw,6rem)}
+  .hero h1 .ac{color:var(--c-accent)}
+  .hero__sub{font-size:1.2rem;color:var(--c-text);max-width:38ch;margin-bottom:var(--s-5)}
+  .hero__sub b{color:var(--c-accent-2);font-weight:600}
+  .hero__cta{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
+  @media (min-width:900px){ .hero__cta .btn{width:auto} .hero h1{font-size:clamp(3.5rem,8vw,6.2rem)} }
+  @media (max-width:640px){ .hero__media img{object-position:center 30%} .hero__sub{max-width:30ch;font-size:1.08rem} .hero__in{padding-block:84px} }
 
-/* Prueba social */
-.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;text-align:center}
-.proof strong{display:block;font-size:2rem;font-weight:900;color:var(--green)}
-.proof span.l{color:var(--muted);font-size:.95rem}
+  /* ---------- cifras banner ---------- */
+  .figs{display:grid;grid-template-columns:repeat(3,1fr)}
+  .figs .f{padding:clamp(1.5rem,5vw,2.75rem) var(--s-3);text-align:center;border-right:1px solid color-mix(in srgb,var(--c-on-accent) 18%,transparent)}
+  .figs .f:last-child{border-right:none}
+  .figs b{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(2.75rem,9vw,5rem);line-height:.9;color:var(--c-on-accent)}
+  .figs span{display:block;margin-top:.4rem;font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--c-on-accent) 82%,transparent)}
+  @media (max-width:560px){ .figs b{font-size:2.4rem} .figs span{font-size:.68rem} }
 
-/* Quiz */
-.quiz{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);color:var(--text)}
-.quiz .opts{display:grid;gap:10px;margin:16px 0}
-.quiz .opt{text-align:left;background:var(--bg-alt);border:2px solid var(--line);border-radius:14px;padding:14px 18px;font-size:16px;font-family:inherit;cursor:pointer;font-weight:600;transition:all .15s}
-.quiz .opt:hover{border-color:var(--orange);background:#fff7ea;transform:translateX(4px)}
-.qbar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:18px}
-.qbar i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+  /* ---------- marquee ---------- */
+  .marq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--c-border);padding:14px 0;background:var(--c-bg-deep)}
+  .marq__t{display:inline-flex;animation:slide 22s linear infinite;will-change:transform}
+  .marq:hover .marq__t{animation-play-state:paused}
+  .marq span{font-family:var(--f-display);font-weight:700;font-size:1.5rem;text-transform:uppercase;letter-spacing:.04em;padding:0 20px;display:inline-flex;align-items:center;gap:20px;color:var(--c-secondary)}
+  .marq span.ac{color:var(--c-accent)}
+  .marq span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--c-accent);opacity:.6}
+  @keyframes slide{to{transform:translateX(-50%)}}
 
-/* Presencial */
-.plan{position:relative;display:flex;flex-direction:column;gap:6px}
-.plan p{margin:0;color:var(--muted)}
-.plan .btn{margin-top:auto;align-self:flex-start}
-.plan .grow{flex:1}
-.plan.glow{border-color:var(--orange);box-shadow:0 0 0 3px rgba(247,148,29,.35),var(--shadow);transform:translateY(-4px)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;cursor:pointer;font-size:15px;font-family:inherit}
-.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-.plan.off{display:none}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
-td,th{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left}
-th{background:var(--sage-light)}
-tr:last-child td{border-bottom:0}
-td.p{font-weight:800;text-align:right;color:var(--green)}
-.where{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:20px}
+  /* ---------- método pilares ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-3)}
+  @media (max-width:860px){ .pillars{grid-template-columns:1fr 1fr} }
+  @media (max-width:480px){ .pillars{grid-template-columns:1fr} }
+  .pillar{padding:clamp(1.5rem,4vw,2.25rem) var(--s-4);text-align:center;display:flex;flex-direction:column;align-items:center;gap:.7rem;border-radius:var(--r-md);background:var(--c-surface);border:1px solid var(--c-border)}
+  .pillar .ic{width:44px;height:44px;color:var(--c-accent)}
+  .pillar h3{margin:0}
+  .pillar p{font-size:.98rem;max-width:26ch;margin:0}
 
-/* Cursos */
-.course{position:relative;overflow:hidden}
-.course .lock{position:absolute;top:14px;right:14px;font-size:1.2rem}
-.course::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,rgba(247,148,29,.18),transparent 60%);transform:translateX(-100%);transition:transform .6s}
-.course:hover::after{transform:translateX(100%)}
-.showcase{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:26px}
-.ph.vid{min-height:220px;align-items:stretch;flex-direction:column;justify-content:flex-end}
-.ph.vid video{position:relative;z-index:1;width:100%;aspect-ratio:16/9;background:#0f2f23;object-fit:cover}
-.fit{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:16px}
-.fit>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
-.tcard blockquote{margin:0 0 10px;font-size:1.05rem}
+  /* ---------- galería ---------- */
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-3)}
+  .gal figure{position:relative;margin:0;border-radius:var(--r-md);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--c-border)}
+  .gal figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform var(--t-slow) var(--ease)}
+  @media (hover:hover){ .gal figure:hover img{transform:scale(1.05)} }
+  .gal figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--c-bg-deep),transparent 55%)}
+  .gal figcaption{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+  .gal figcaption b{font-family:var(--f-display);font-weight:700;font-size:1.35rem;text-transform:uppercase;display:block;line-height:1}
+  .gal figcaption small{color:var(--c-muted);font-size:.82rem}
+  @media (max-width:760px){
+    .gal{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+    .gal figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/11}
+  }
 
-/* Compra */
-.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--orange);color:#201000;font-weight:900;margin-bottom:12px}
-.notice{background:#fff;border-left:5px solid var(--orange);padding:14px 18px;border-radius:8px}
+  /* ---------- cursos ---------- */
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+  @media (max-width:860px){ .courses{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .courses{grid-template-columns:1fr} }
+  .course{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-lg);background:var(--c-surface);border:1px solid var(--c-border);transition:transform var(--t-fast) var(--ease),border-color var(--t-fast)}
+  @media (hover:hover){ .course:hover{transform:translateY(-4px);border-color:var(--c-accent)} }
+  .course .cov{position:relative;aspect-ratio:16/11;overflow:hidden}
+  .course .cov img{width:100%;height:100%;object-fit:cover;filter:brightness(.9)}
+  .course .cov::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,48,31,.9),transparent 55%)}
+  .course .zt{position:absolute;left:12px;top:12px;z-index:2;font:700 .72rem/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--c-on-accent);background:var(--c-accent);padding:5px 10px;border-radius:var(--r-full)}
+  .course .cb{padding:var(--s-4);display:flex;flex-direction:column;gap:.7rem;flex:1}
+  .course h3{margin:0}
+  .course p{font-size:.92rem;margin:0}
+  .course ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+  .course li{display:flex;gap:8px;font-size:.86rem;color:var(--c-muted)}
+  .course li svg{color:var(--c-secondary);flex:0 0 auto}
+  .course .cf{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid var(--c-border);padding-top:14px}
+  .course .pr{font-family:var(--f-display);font-weight:800;font-size:1.7rem;color:var(--c-accent);line-height:1}
+  .course .pr small{display:block;font-family:var(--f-body);font-weight:500;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;color:var(--c-muted);margin-top:4px}
+  .pack{grid-column:1/-1;border-color:var(--c-accent);background:color-mix(in srgb,var(--c-accent) 10%,var(--c-surface))}
+  .pack .in{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--s-4);align-items:center;padding:var(--s-5)}
+  @media (max-width:680px){ .pack .in{grid-template-columns:1fr} }
+  .pack h3{font-size:clamp(1.8rem,4vw,2.6rem)}
+  .pack .pr{font-size:2.4rem}
+  .aud{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3);margin-top:var(--s-5)}
+  @media (max-width:560px){ .aud{grid-template-columns:1fr} }
+  .aud>div{border:1px solid var(--c-border);border-radius:var(--r-md);background:var(--c-surface);padding:var(--s-4)}
+  .aud h3{font-size:1.25rem;display:flex;align-items:center;gap:8px;margin-bottom:.6rem}
+  .aud.ok h3{color:var(--c-secondary)} .aud.no h3{color:var(--c-muted)}
+  .aud ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+  .aud li{display:flex;gap:8px;font-size:.92rem;color:var(--c-muted)}
 
-/* Formularios y FAQ */
-form label{display:block;margin:12px 0 6px;font-weight:600}
-input[type=text],input[type=email]{width:100%;padding:14px;font-size:16px;border:1px solid #6b7a72;border-radius:10px;font-family:inherit}
-.check{display:flex;gap:12px;align-items:flex-start;margin:16px 0}
-.check input{margin-top:4px;width:22px;height:22px;flex:none}
-.check label{margin:0;font-weight:400}
-details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px}
-summary{font-weight:700;cursor:pointer;font-size:1.05rem}
-details p{margin:10px 0 0;color:var(--muted)}
+  /* ---------- cómo pagar ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-3)}
+  @media (max-width:820px){ .steps{grid-template-columns:1fr 1fr} }
+  @media (max-width:440px){ .steps{grid-template-columns:1fr} }
+  .step{border:1px solid var(--c-border);border-radius:var(--r-md);background:var(--c-surface);padding:var(--s-4)}
+  .step b{font-family:var(--f-display);font-weight:800;font-size:2.6rem;color:var(--c-secondary);line-height:1;display:block}
+  .step h3{font-size:1.2rem;margin:.5rem 0 .3rem}
+  .step p{font-size:.9rem;margin:0}
+  .pay-marq{overflow:hidden;white-space:nowrap;background:var(--c-accent);color:var(--c-on-accent);padding:15px 0;margin-top:var(--s-6)}
+  .pay-marq .marq__t{animation-duration:18s}
+  .pay-marq span{font-family:var(--f-display);font-weight:700;font-size:1.3rem;text-transform:uppercase;letter-spacing:.05em;padding:0 18px;display:inline-flex;align-items:center;gap:18px;color:color-mix(in srgb,var(--c-on-accent) 80%,transparent)}
+  .pay-marq span.ac{color:var(--c-on-accent)}
+  .pay-marq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-on-accent);opacity:.55}
+  .pay-fine{margin-top:var(--s-4);font-size:.9rem;text-align:center;color:var(--c-muted)}
 
-/* Footer */
-footer{background:var(--green-dark);color:#cfe0d5;padding:56px 0 110px}
-footer a{color:#fff}
-footer strong{color:#fff}
-footer .cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-footer .small{font-size:.85rem;margin-top:32px;color:#9fb8a8}
+  /* ---------- app ---------- */
+  .app{display:grid;grid-template-columns:.85fr 1.15fr;gap:var(--s-7);align-items:center}
+  @media (max-width:860px){ .app{grid-template-columns:1fr;gap:var(--s-6)} }
+  .feat{display:grid;grid-template-columns:46px 1fr;gap:var(--s-3);padding:var(--s-4) 0;border-top:1px solid var(--c-border)}
+  .feat:first-of-type{border-top:none}
+  .feat .ic{width:46px;height:46px;border:1px solid var(--c-border);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--c-accent);background:var(--c-surface)}
+  .feat h3{font-size:1.2rem}
+  .feat p{font-size:.92rem;margin:.2rem 0 0}
+  .appn{font-size:.85rem;color:var(--c-muted);margin-top:var(--s-4)}
+  .tablet-img{width:100%;max-width:620px;margin-inline:auto;display:block;animation:floaty 6.5s var(--ease) infinite}
+  .phones-img{width:100%;max-width:520px;margin-inline:auto;display:block;animation:floaty 6.5s var(--ease) infinite}
+  .tablet{width:100%;max-width:560px;margin-inline:auto;aspect-ratio:1.42/1;background:linear-gradient(150deg,#3a3d40,#17191b 60%);border-radius:26px;padding:14px;position:relative;box-shadow:0 50px 90px -40px rgba(0,0,0,.8);animation:floaty 6.5s var(--ease) infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .tablet::before{content:"";position:absolute;inset:7px;border-radius:20px;background:#0a0b0a}
+  .tscreen{position:relative;z-index:2;height:100%;background:var(--c-bg-deep);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:34% 1fr}
+  .trail{background:color-mix(in srgb,var(--c-secondary) 10%,var(--c-bg-deep));border-right:1px solid var(--c-border);padding:14px 12px;display:flex;flex-direction:column;gap:5px}
+  .trail .tb{font-family:var(--f-display);font-weight:800;font-size:15px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .trail .tb i{font-style:normal;color:var(--c-accent)}
+  .tnav{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;font-size:11.5px;color:var(--c-muted)}
+  .tnav svg{width:14px;height:14px}
+  .tnav.on{background:var(--c-accent);color:var(--c-on-accent);font-weight:700}
+  .tmain{padding:16px}
+  .tmain .thi{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c-accent);font-weight:700}
+  .tmain h3{font-family:var(--f-display);font-size:clamp(20px,3vw,28px);font-weight:800;text-transform:uppercase;margin:3px 0 10px}
+  .tex{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--c-border);font-size:12px;color:var(--c-muted)}
+  .tex:first-of-type{border-top:none}
+  .tex b{color:var(--c-text);font-family:var(--f-display);font-weight:700}
+  .tstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
+  .tstats div{border:1px solid var(--c-border);border-radius:8px;background:var(--c-surface);padding:8px;text-align:center}
+  .tstats b{display:block;font-family:var(--f-display);font-size:20px;font-weight:800;color:var(--c-accent);line-height:1}
+  .tstats span{font-size:8.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--c-muted)}
 
-/* Flotantes */
-#cookies{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#0b1f17;color:#fff;padding:16px 20px;display:none;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
-#cookies .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-#cookies p{margin:0;flex:1;min-width:240px}
-#cookies .btn.ghost{color:#fff;border-color:#fff}
-.wa-float{position:fixed;right:16px;bottom:16px;z-index:40;background:#1a7f3c;color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;text-decoration:none;box-shadow:var(--shadow)}
-.wa-float:hover{background:#14652f}
-.sticky-cta{position:fixed;left:12px;bottom:12px;z-index:40;display:none}
-@media(max-width:700px){.sticky-cta{display:inline-flex}.wa-float{padding:14px 16px}}
-#toast{position:fixed;left:16px;bottom:80px;z-index:45;background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);max-width:290px;font-size:.9rem;transform:translateY(30px);opacity:0;transition:all .4s;pointer-events:none}
-#toast.show{transform:none;opacity:1}
-.hidden{display:none!important}
+  /* ---------- planes (cream) ---------- */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+  @media (max-width:860px){ .plans{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .plans{grid-template-columns:1fr} }
+  .plan{position:relative;border:1px solid color-mix(in srgb,var(--c-bg-deep) 14%,transparent);border-radius:var(--r-lg);background:#fff;padding:var(--s-5) var(--s-4);display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(16,48,31,.04)}
+  .plan.hot{border:2px solid var(--c-accent);box-shadow:0 20px 50px -30px rgba(249,147,11,.5)}
+  .plan.hot::before{content:"Más conveniente";position:absolute;top:-13px;left:20px;background:var(--c-accent);color:var(--c-on-accent);font:700 .72rem/1 var(--f-body);letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:var(--r-full)}
+  .plan .k{font:700 .72rem/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c-secondary);min-height:14px}
+  .plan h3{font-size:1.9rem;color:var(--c-bg-deep);margin:.4rem 0 .5rem}
+  .plan .d{font-size:.9rem;color:color-mix(in srgb,var(--c-bg-deep) 70%,transparent);min-height:40px;margin:0}
+  .plan .u{font-size:.8rem;font-weight:600;color:var(--c-accent);min-height:16px;margin:.6rem 0}
+  .plan .pr{font-family:var(--f-display);font-weight:800;font-size:2.6rem;color:var(--c-bg-deep);line-height:1;margin-top:auto}
+  .plan .pr span{font-family:var(--f-body);font-size:.9rem;font-weight:500;color:color-mix(in srgb,var(--c-bg-deep) 60%,transparent)}
+  .plan .btn{margin-top:var(--s-4)}
+  .plan .btn--ghost{border-color:color-mix(in srgb,var(--c-bg-deep) 24%,transparent);color:var(--c-bg-deep)}
+  @media (hover:hover){ .section--light .btn--ghost:hover{border-color:var(--c-accent);color:var(--c-accent)} }
+  .pases{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3);margin-top:var(--s-4)}
+  @media (max-width:560px){ .pases{grid-template-columns:1fr} }
+  .pases.p4{grid-template-columns:repeat(4,1fr)} .pases.p2{grid-template-columns:repeat(2,1fr);max-width:640px} @media (max-width:860px){ .pases.p4{grid-template-columns:1fr 1fr} } @media (max-width:560px){ .pases.p4,.pases.p2{grid-template-columns:1fr} }
+  .pase{border:1px solid color-mix(in srgb,var(--c-bg-deep) 14%,transparent);border-radius:var(--r-md);background:#fff}
+  .pase button{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:var(--s-4);text-align:left;font:inherit;color:inherit}
+  .pase .pl{font-family:var(--f-display);font-weight:700;font-size:1.4rem;text-transform:uppercase;line-height:1;color:var(--c-bg-deep)}
+  .pase .pl small{display:block;font-family:var(--f-body);font-weight:500;font-size:.72rem;text-transform:none;color:color-mix(in srgb,var(--c-bg-deep) 55%,transparent);margin-top:3px}
+  .pase .pp{font-family:var(--f-display);font-weight:800;font-size:1.7rem;color:var(--c-accent);line-height:1}
 
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn,.card,.sunrays,.pulse{transition:none;animation:none}
-}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0a58ca;outline-offset:2px}
+  /* ---------- mapa / ubicación ---------- */
+  .place{max-width:760px;margin:var(--s-6) auto 0;border:1px solid color-mix(in srgb,var(--c-bg-deep) 14%,transparent);border-radius:var(--r-lg);overflow:hidden;background:#fff}
+  .place a.map{display:block;position:relative;aspect-ratio:2.1/1;overflow:hidden}
+  .place a.map img{width:100%;height:100%;object-fit:cover}
+  .place a.map::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,48,31,.4),transparent 55%)}
+  .place .see{position:absolute;right:12px;bottom:12px;z-index:2;font:700 .78rem/1 var(--f-body);background:var(--c-bg-deep);color:var(--c-text);padding:8px 12px;border-radius:var(--r-full)}
+  .place .info{padding:var(--s-5);display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem}
+  .place .info h3{font-size:1.9rem;color:var(--c-bg-deep)}
+  .place .info .ad{color:color-mix(in srgb,var(--c-bg-deep) 70%,transparent);margin:0}
+  .hours{display:inline-flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--c-bg-deep) 14%,transparent);border-radius:var(--r-full);padding:10px 16px;margin:var(--s-2) 0}
+  .hours svg{color:var(--c-accent)}
+  .hours b{font-family:var(--f-display);font-weight:800;font-size:1.2rem;color:var(--c-bg-deep)}
+  .hours span{display:block;font:700 .64rem/1 var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:color-mix(in srgb,var(--c-bg-deep) 55%,transparent)}
+
+  /* ---------- conoce a sol ---------- */
+  .sol{display:grid;grid-template-columns:7fr 5fr;gap:var(--s-7);align-items:center}
+  @media (max-width:860px){ .sol{grid-template-columns:1fr;gap:var(--s-5)} }
+  .sol__ph{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--c-border)}
+  .sol__ph img{width:100%;height:100%;object-fit:cover}
+  .sol__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,48,31,.55),transparent 55%)}
+  .sol__q{font-family:var(--f-display);font-weight:700;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;line-height:1.02;margin:var(--s-3) 0;color:var(--c-text)}
+  .sol__q i{font-style:normal;color:var(--c-accent)}
+  .sol p{color:var(--c-text)}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:var(--s-4)}
+  .chip{font:600 .82rem/1 var(--f-body);color:var(--c-text);background:color-mix(in srgb,var(--c-secondary) 16%,transparent);border:1px solid var(--c-border);border-radius:var(--r-full);padding:8px 14px}
+
+  /* ---------- testimonios ---------- */
+  .tst{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-3)}
+  @media (max-width:760px){ .tst{grid-template-columns:1fr} }
+  .tst article{display:flex;flex-direction:column;gap:.9rem;padding:var(--s-4);border-radius:var(--r-lg);background:var(--c-surface);border:1px solid var(--c-border)}
+  .tst .stars{color:var(--c-accent);letter-spacing:2px}
+  .tst blockquote{margin:0;font-size:1.02rem;color:var(--c-text)}
+  .tst .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .tst .av{width:42px;height:42px;border-radius:50%;background:var(--c-secondary);color:var(--c-bg-deep);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700}
+  .tst .nm{font-weight:600;font-size:.9rem}
+  .tst .res{font-size:.8rem;color:var(--c-secondary)}
+  .tnote{font-size:.8rem;color:var(--c-muted);margin-top:var(--s-4);display:flex;gap:8px;align-items:center}
+  .tag-demo{font:700 .66rem/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--c-muted);border:1px solid var(--c-border);border-radius:var(--r-full);padding:4px 8px}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:760px;margin-inline:auto}
+  .faq details{border-bottom:1px solid var(--c-border)}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:var(--s-4) 0;font-family:var(--f-display);font-weight:700;font-size:1.25rem;text-transform:uppercase}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--c-accent);font-size:1.6rem;font-weight:400;transition:transform var(--t-fast)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{padding-bottom:var(--s-4);max-width:64ch}
+  .guar{display:flex;align-items:center;gap:16px;border:1px solid var(--c-accent);background:color-mix(in srgb,var(--c-accent) 10%,transparent);border-radius:var(--r-lg);padding:var(--s-4) var(--s-5);margin-bottom:var(--s-5)}
+  .guar svg{width:46px;height:46px;color:var(--c-accent);flex:0 0 auto}
+  .guar h3{font-size:1.3rem}
+  .guar p{font-size:.92rem;margin:.2rem 0 0;max-width:60ch}
+
+  /* ---------- CTA final ---------- */
+  .final{position:relative;overflow:hidden;text-align:center}
+  .final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+  .final::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--c-bg-deep) 82%,transparent);z-index:1}
+  .final .container{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+  .final h2{max-width:16ch}
+  .final h2 .ac{color:var(--c-accent)}
+  .final p{margin:var(--s-4) 0 var(--s-5)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--c-bg-deep);border-top:1px solid var(--c-border);padding-block:var(--s-7) var(--s-6)}
+  .foot{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--s-6)}
+  @media (max-width:640px){ .foot{grid-template-columns:1fr;gap:var(--s-5)} }
+  .foot h4{font-family:var(--f-display);font-weight:800;font-size:1.3rem;text-transform:uppercase;margin-bottom:.6rem}
+  .foot p,.foot a{font-size:.9rem;color:var(--c-muted);text-decoration:none;line-height:1.9}
+  .foot a:hover{color:var(--c-accent)}
+  .foot .lk{display:flex;flex-direction:column}
+  .footbase{border-top:1px solid var(--c-border);margin-top:var(--s-5);padding-top:var(--s-4);font-size:.78rem;color:var(--c-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* ---------- mobile sticky bar + whatsapp ---------- */
+  .wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:var(--z-wa);width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+  .wa svg{width:28px;height:28px;color:#0b241a}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:var(--z-bar);display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--c-bg-deep) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--c-border);transform:translateY(120%);transition:transform var(--t-base) var(--ease)}
+  .mbar.show{transform:translateY(0)}
+  .mbar .pr{font-family:var(--f-display);font-weight:700;font-size:1.05rem;line-height:1.05;text-transform:uppercase}
+  .mbar .pr small{display:block;font-family:var(--f-body);font-weight:500;font-size:.68rem;text-transform:none;color:var(--c-muted)}
+  .mbar .btn{width:auto;min-height:48px;flex:0 0 auto}
+  @media (max-width:899px){ .mbar{display:flex} .wa{bottom:calc(84px + env(safe-area-inset-bottom))} }
+
+  /* ---------- checkout drawer ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:85;opacity:0;pointer-events:none;transition:opacity var(--t-fast)}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:var(--z-drawer);background:var(--c-bg-deep);border-left:1px solid var(--c-border);transform:translateX(100%);transition:transform var(--t-base) var(--ease);display:flex;flex-direction:column;overflow-y:auto}
+  .drawer.open{transform:translateX(0)}
+  .drawer header{display:flex;justify-content:space-between;align-items:center;padding:var(--s-4);border-bottom:1px solid var(--c-border)}
+  .drawer header h3{font-size:1.6rem}
+  .xb{width:40px;height:40px;background:transparent;border:1px solid var(--c-border);border-radius:10px;color:var(--c-text);font-size:18px;cursor:pointer}
+  .drawer .in{padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-4);flex:1}
+  .sum{border:1px solid var(--c-border);border-radius:var(--r-md);padding:var(--s-4);background:var(--c-surface)}
+  .sum .k{font:700 .7rem/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--c-secondary)}
+  .sum .nm{font-family:var(--f-display);font-weight:800;font-size:1.6rem;text-transform:uppercase;margin:.3rem 0 .6rem;line-height:1}
+  .sum .ln{display:flex;justify-content:space-between;font-size:.9rem;padding:.5rem 0;border-top:1px solid var(--c-border);color:var(--c-muted)}
+  .sum .ln b{color:var(--c-text)}
+  .sum .ln.tot b{font-family:var(--f-display);font-size:1.6rem;color:var(--c-accent)}
+  .mp{display:flex;align-items:center;gap:12px;border:1px solid var(--c-border);border-radius:var(--r-md);padding:var(--s-3);background:var(--c-surface)}
+  .mp .d{width:38px;height:38px;border-radius:8px;background:#009EE3;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+  .mp b{display:block;font-size:.95rem}
+  .mp span{font-size:.82rem;color:var(--c-muted)}
+  .fld{display:flex;flex-direction:column;gap:6px}
+  .fld label{font:700 .72rem/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--c-secondary)}
+  .fld input{background:var(--c-bg);border:1px solid var(--c-border);border-radius:10px;color:var(--c-text);padding:12px 14px;font:400 16px/1 var(--f-body)}
+  .fld input:focus{outline:none;border-color:var(--c-accent)}
+  .consent{border:1px solid var(--c-border);border-radius:var(--r-md);background:var(--c-surface);padding:var(--s-3)}
+  .consent h4{font-family:var(--f-display);font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.02em;color:var(--c-secondary);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .consent h4 svg{width:18px;height:18px;flex:0 0 auto}
+  .consent .expl{font-size:.8rem;color:var(--c-muted);line-height:1.55;margin:0 0 10px}
+  .consent .expl a{color:var(--c-accent);text-decoration:underline}
+  .consent label{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--c-text);cursor:pointer;line-height:1.45}
+  .consent label input{margin-top:2px;width:20px;height:20px;flex:0 0 auto;accent-color:var(--c-accent)}
+  .btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+  .fine{font-size:.78rem;color:var(--c-muted)}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:var(--z-toast);background:var(--c-cream);color:var(--c-bg-deep);padding:14px 18px;border-radius:12px;font-size:.9rem;font-weight:500;max-width:min(520px,92vw);opacity:0;pointer-events:none;transition:all var(--t-fast);border-left:4px solid var(--c-accent)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.ok{border-left-color:var(--c-success)} .toast.err{border-left-color:var(--c-danger)}
+
+  /* ---------- cookies ---------- */
+  .ck{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--c-bg-deep);border-top:1px solid var(--c-border);padding:16px 0;display:none}
+  .ck.show{display:block}
+  .ck .container{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .ck p{flex:1;min-width:240px;font-size:.86rem;margin:0}
+  .ck .btn{min-height:44px}
+
+  /* ---------- reveal ---------- */
+  .js [data-reveal]{opacity:0;transform:translateY(32px);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+  .js [data-reveal].is-in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .js [data-reveal]{opacity:1;transform:none;transition:none}
+    .hero__media img,.tablet{animation:none}
+    html{scroll-behavior:auto}
+  }
+  /* separador montañas */
+  .mtn{display:block;width:100%;height:28px;color:var(--c-secondary);opacity:.5}
 </style>
-</head>
-<body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header class="top">
-  <div class="wrap">
-    <a href="#inicio" aria-label="SOLFIT, inicio"><img class="logo" src="assets/logo-solfit.jpg" alt="SOLFIT" width="46" height="46"></a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
-    <nav class="main" id="nav" aria-label="Principal">
-      <a href="#presencial">Presencial</a>
-      <a href="#online">Online</a>
-      <a href="#cursos">Cursos</a>
-      <a href="#app">La app</a>
-      <a href="#sol">Sobre Sol</a>
-      <div class="m-btns">
-        <a class="btn ghost sm" href="https://app.solfitonline.com">Ingresar</a>
-        <a class="btn sm" href="#caminos">Ver planes</a>
-      </div>
-    </nav>
-    <div class="hdr-btns">
-      <a class="btn ghost sm" href="https://app.solfitonline.com">Ingresar</a>
-      <a class="btn sm" href="#caminos">Ver planes</a>
-    </div>
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top" aria-label="Solfit Gym, inicio">
+    <svg viewBox="0 0 120 94" fill="none" aria-hidden="true">
+      <line x1="8" y1="62" x2="112" y2="62" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <rect x="12" y="46" width="5" height="32" rx="1.5" fill="currentColor"/><rect x="20" y="50" width="4" height="24" rx="1.5" fill="currentColor"/><rect x="26" y="54" width="3.5" height="16" rx="1.5" fill="currentColor"/>
+      <rect x="103" y="46" width="5" height="32" rx="1.5" fill="currentColor"/><rect x="96" y="50" width="4" height="24" rx="1.5" fill="currentColor"/><rect x="90.5" y="54" width="3.5" height="16" rx="1.5" fill="currentColor"/>
+      <g stroke="#62C6CB" stroke-width="3" stroke-linecap="round">
+        <line x1="82.6" y1="53.8" x2="94.8" y2="49.4"/><line x1="78.4" y1="46.6" x2="88.3" y2="38.2"/><line x1="72" y1="41.2" x2="78.5" y2="30"/><line x1="64.2" y1="38.4" x2="66.4" y2="25.6"/><line x1="60" y1="38" x2="60" y2="25"/><line x1="55.8" y1="38.4" x2="53.6" y2="25.6"/><line x1="48" y1="41.2" x2="41.5" y2="30"/><line x1="41.6" y1="46.6" x2="31.7" y2="38.2"/><line x1="37.4" y1="53.8" x2="25.2" y2="49.4"/>
+      </g>
+      <path d="M44 61 a16 16 0 0 1 32 0 Z" fill="#62C6CB"/>
+      <polyline points="36,84 45,73 53,81 60,71 68,81 76,73 84,84" fill="none" stroke="#9FD6D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <b>Sol<i>fit</i></b>
+  </a>
+  <nav class="hdr-nav" aria-label="Principal">
+    <a href="#cursos">Cursos</a>
+    <a href="#presencial">Presencial</a>
+    <a href="#app">La app</a>
+    <a href="#sol">Sobre Sol</a>
+    <a href="#faq">Preguntas</a>
+  </nav>
+  <div class="hdr-right">
+    <a class="btn btn--primary btn--sm" href="#cursos" style="width:auto;display:none" id="hdrCta">Quiero mi plan</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
-  <div id="progress"></div>
 </header>
 
-<main id="contenido">
+<nav class="overlay" id="menu" aria-label="Menú">
+  <button class="ovclose" id="ovclose" aria-label="Cerrar menú">✕</button>
+  <a href="#cursos" style="--i:1">Cursos</a>
+  <a href="#presencial" style="--i:2">Presencial</a>
+  <a href="#app" style="--i:3">La app</a>
+  <a href="#sol" style="--i:4">Sobre Sol</a>
+  <a href="#faq" style="--i:5">Preguntas</a>
+  <a class="btn btn--primary" href="#cursos" style="margin-top:var(--s-6)">Quiero mi plan</a>
+</nav>
 
-<section class="hero" id="inicio">
-  <svg class="sunrays" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="#f7941d"><circle r="30"/><g id="rays"></g></g></svg>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow">Entrenamiento con método</span>
-      <h1>Deja de improvisar.<br><span class="hl">Entrena con sistema.</span></h1>
-      <p class="lead">Entrenamiento con método: en el gimnasio, online o a tu ritmo con cursos.</p>
-      <p class="lead" style="margin-top:10px"><span class="sol">[SOL: promesa concreta: a quién le sirve, qué resultado y en cuánto tiempo. Ej. «El método de Sol para ___ en ___ semanas»]</span></p>
-      <div class="cta-row">
-        <a class="btn big pulse" href="#presencial">Entrena en el gimnasio</a>
-        <a class="btn big ghost" href="#online">Entrena online</a>
-      </div>
-      <div class="badge-row"><span>🏋️ Presencial</span><span>📱 Online</span><span>🎓 Cursos</span></div>
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero__media"><picture><source media="(max-width:640px)" srcset="img/hero-m.jpg"><img src="img/hero.jpg" alt="Entrenamiento de fuerza en el gimnasio" fetchpriority="high"></picture></div>
+  <svg class="hero__sun" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#62C6CB" stroke-width="2" stroke-linecap="round"><circle cx="100" cy="100" r="22" fill="#62C6CB" stroke="none"/><line x1="100" y1="12" x2="100" y2="40"/><line x1="100" y1="160" x2="100" y2="188"/><line x1="12" y1="100" x2="40" y2="100"/><line x1="160" y1="100" x2="188" y2="100"/><line x1="38" y1="38" x2="58" y2="58"/><line x1="142" y1="142" x2="162" y2="162"/><line x1="162" y1="38" x2="142" y2="58"/><line x1="58" y1="142" x2="38" y2="162"/><line x1="68" y1="18" x2="78" y2="44"/><line x1="122" y1="156" x2="132" y2="182"/><line x1="18" y1="132" x2="44" y2="122"/><line x1="156" y1="78" x2="182" y2="68"/><line x1="132" y1="18" x2="122" y2="44"/><line x1="78" y1="156" x2="68" y2="182"/><line x1="18" y1="68" x2="44" y2="78"/><line x1="156" y1="122" x2="182" y2="132"/></g></svg>
+  <div class="container hero__in">
+    <h1>Entrena hoy, <span class="ac">cambia de verdad.</span></h1>
+    <p class="hero__sub">Método real en la montaña. <b>Tu avance medido en la app.</b></p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#cursos">Quiero mi plan</a>
+      <a class="btn btn--ghost" href="#video">Cómo funciona</a>
     </div>
-    <div class="ph tilt" id="heroPh" style="min-height:420px">
-      <img class="real" src="assets/sol-hero.jpg" alt="Sol, entrenadora de SOLFIT" onerror="this.remove()">
-      <svg class="art" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7941d"/><stop offset="1" stop-color="#1b503c"/></linearGradient></defs>
-        <rect width="400" height="420" fill="url(#sky)"/>
-        <circle cx="200" cy="230" r="70" fill="#ffd08a" opacity=".85"/>
-        <path d="M0 300 L70 210 L120 270 L190 190 L260 280 L320 220 L400 300 L400 420 L0 420Z" fill="#0f2f23"/>
-        <rect x="70" y="330" width="260" height="10" fill="#e6efe4"/><rect x="60" y="305" width="12" height="60" fill="#e6efe4"/><rect x="328" y="305" width="12" height="60" fill="#e6efe4"/>
-      </svg>
-      <div class="cap"><span class="demo-tag">Imagen de prueba</span> Aquí va la foto real de Sol <span class="sol">[SOL]</span></div>
-    </div>
+  </div>
+</header>
+
+<!-- CIFRAS -->
+<section class="banner" aria-label="Cifras">
+  <div class="figs">
+    <div class="f" data-reveal style="--i:0"><b class="num" data-count="15">15</b><span>Años entrenando</span></div>
+    <div class="f" data-reveal style="--i:1"><b class="num" data-count="1000" data-prefix="+">+1.000</b><span>Evaluaciones</span></div>
+    <div class="f" data-reveal style="--i:2"><b class="num" data-count="30">30</b><span>Alumnos activos</span></div>
   </div>
 </section>
 
-<section class="alt" style="padding:44px 0">
-  <div class="wrap proof reveal">
-    <div><strong><span class="sol">[SOL: «+5 años»]</span></strong><span class="l">de experiencia (solo si Sol lo confirma)</span></div>
-    <div><strong><span class="sol">[SOL: cifra]</span></strong><span class="l">alumnos</span></div>
-    <div><strong>Balanza Omron</strong><span class="l">Evaluación corporal <span class="sol">[SOL: confirmar]</span></span></div>
+<!-- VIDEO -->
+<section class="section section--deep" id="video">
+  <div class="container center head" data-reveal>
+    <span class="eyebrow">Empieza por aquí</span>
+    <h2>Sol te explica los cursos</h2>
   </div>
-</section>
-
-<!-- Urgencia REAL: esta seccion se muestra sola SOLO si defines LAUNCH (fecha real) o CUPOS_TOTAL en el script. -->
-<section class="dark hidden" id="lanzamiento">
-  <div class="wrap launch">
-    <div class="reveal">
-      <span class="eyebrow">Lanzamiento de cursos</span>
-      <h2>Los cursos están por abrir. Entra primero.</h2>
-      <p class="lead">Quienes se anotan en la lista de espera reciben el aviso antes que nadie y un reto gratis de 7 días.</p>
-      <div class="cd" id="cd" aria-live="off">
-        <div><strong id="cd-d">00</strong><span>días</span></div>
-        <div><strong id="cd-h">00</strong><span>horas</span></div>
-        <div><strong id="cd-m">00</strong><span>min</span></div>
-        <div><strong id="cd-s">00</strong><span>seg</span></div>
-      </div>
-      <div><strong id="cupos-txt">Cupos del reto: —</strong></div>
-      <div class="bar" role="progressbar" aria-label="Cupos del reto ocupados"><i id="cupos-bar"></i></div>
-      <p style="margin-top:20px"><a class="btn big pulse" href="#waitlist">Quiero mi lugar en la lista</a></p>
-    </div>
-    <div class="ph tilt reveal" style="min-height:300px">
-      <svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="300" fill="#0f2f23"/>
-        <g stroke="#f7941d" stroke-width="6" stroke-linecap="round" opacity=".8"><line x1="200" y1="40" x2="200" y2="90"/><line x1="120" y1="70" x2="150" y2="110"/><line x1="280" y1="70" x2="250" y2="110"/><line x1="70" y1="140" x2="120" y2="150"/><line x1="330" y1="140" x2="280" y2="150"/></g>
-        <path d="M150 170a50 50 0 0 1 100 0z" fill="#f7941d"/>
-        <rect x="60" y="180" width="280" height="10" fill="#7da57a"/><rect x="48" y="150" width="14" height="70" fill="#7da57a"/><rect x="338" y="150" width="14" height="70" fill="#7da57a"/>
-        <path d="M80 260 L140 210 L190 250 L250 205 L320 260Z" fill="none" stroke="#7da57a" stroke-width="5"/>
-      </svg>
-      <div class="cap"><span class="demo-tag">Imagen de prueba</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="caminos">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Tres caminos</span><h2>¿Cuál es el tuyo?</h2><p class="lead">Elige directo o responde 3 preguntas y te lo recomendamos.</p></div>
-    <div class="grid g3">
-      <div class="card lift reveal"><div class="icon" aria-hidden="true">🏋️</div><h3>Presencial</h3><p>Entrena en el gimnasio con acompañamiento.</p><a class="btn sm" href="#presencial">Ver presencial</a></div>
-      <div class="card lift reveal"><div class="icon" aria-hidden="true">📱</div><h3>Online</h3><p>Entrenamiento guiado desde donde estés.</p><a class="btn sm" href="#online">Ver online</a></div>
-      <div class="card lift reveal"><div class="icon" aria-hidden="true">🎓</div><h3>Cursos</h3><p>Aprende a tu ritmo. Lista de espera abierta.</p><a class="btn sm" href="#cursos">Ver cursos</a></div>
-    </div>
-    <div class="quiz reveal" id="quiz" style="margin-top:40px" aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="alt" id="metodo">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">El método</span><h2>4 pilares para sostener el cambio</h2></div>
-    <div class="grid g4">
-      <div class="card lift reveal"><div class="icon" aria-hidden="true">💪</div><h3>Entrenamiento</h3><p>Progresión planificada, no al azar.</p></div>
-      <div class="card lift reveal"><div class="icon" aria-hidden="true">🥗</div><h3>Nutrición</h3><p>Hábitos de alimentación simples y sostenibles.</p></div>
-      <div class="card lift reveal"><div class="icon" aria-hidden="true">😴</div><h3>Descanso</h3><p>Dormir y recuperar también es parte del plan.</p></div>
-      <div class="card lift reveal"><div class="icon" aria-hidden="true">🧠</div><h3>Mentalidad</h3><p>Constancia y bienestar para sostener el cambio.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="presencial">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Presencial</span><h2>Entrena en Las Trancas</h2><p class="lead">Elige un plan mensual o prueba con un pase.</p></div>
-    <div class="chips" role="group" aria-label="Filtrar planes">
-      <button class="chip" aria-pressed="true" data-f="all">Todos</button>
-      <button class="chip" aria-pressed="false" data-f="libre">Entreno solo/a</button>
-      <button class="chip" aria-pressed="false" data-f="guiado">Quiero guía</button>
-      <button class="chip" aria-pressed="false" data-f="premium">Atención personal</button>
-    </div>
-    <div class="grid g3" id="plans">
-      <div class="card plan lift reveal" data-t="libre"><h3>Open Gym</h3><div class="price">$38.000<small> /mes</small></div><p class="grow">Acceso libre al gimnasio.</p><a class="btn sm" href="#compra">Cómo comprar</a></div>
-      <div class="card plan lift reveal" data-t="libre guiado"><h3>Open Gym con asesoría</h3><div class="price">$50.000<small> /mes</small></div><p class="grow">Acceso libre con guía profesional.</p><a class="btn sm" href="#compra">Cómo comprar</a></div>
-      <div class="card plan lift reveal" data-t="guiado"><h3>Personalizado grupal</h3><div class="price">$72.000<small> /mes</small></div><p class="grow">8 clases al mes.<br>Martes y jueves 9:00 y 10:30 · viernes 10:30.</p><a class="btn sm" href="#compra">Cómo comprar</a></div>
-      <div class="card plan lift reveal" data-t="premium guiado"><h3>1 a 1</h3><div class="price">$200.000<small> /mes</small></div><p class="grow">Atención individual.</p><a class="btn sm" href="#compra">Cómo comprar</a></div>
-      <div class="card plan lift reveal" data-t="premium"><h3>2x1</h3><div class="price">$250.000<small> /mes</small></div><p class="grow">Entrena acompañado/a.</p><a class="btn sm" href="#compra">Cómo comprar</a></div>
-    </div>
-    <h3 style="margin-top:36px">Pases</h3>
-    <div class="table-wrap reveal">
-      <table>
-        <tr><th>Pase</th><th style="text-align:right">Precio</th></tr>
-        <tr><td>Diario</td><td class="p">$8.000</td></tr>
-        <tr><td>Semanal</td><td class="p">$20.000</td></tr>
-        <tr><td>2 semanas</td><td class="p">$30.000</td></tr>
-      </table>
-    </div>
-    <p class="notice" style="margin-top:20px"><strong>Cupos:</strong> <span class="sol">[SOL: cupos reales del 1 a 1 y grupal, si son limitados]</span> · <a href="#compra">Cómo comprar</a></p>
-    <h3 style="margin-top:36px">Dónde y cuándo</h3>
-    <div class="where">
-      <div class="card"><p><strong>Dirección</strong><br><span class="sol">[SOL: dirección exacta]</span></p><p><strong>Horarios</strong><br><span class="sol">[SOL: horarios del gimnasio]</span></p></div>
-      <div class="ph" style="min-height:220px">
-        <svg class="art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="220" fill="#e6efe4"/><path d="M0 150 L60 90 L110 130 L170 70 L240 140 L300 100 L400 160 L400 220 L0 220Z" fill="#7da57a"/><circle cx="320" cy="50" r="26" fill="#f7941d"/></svg>
-        <div class="cap"><span class="demo-tag">Imagen de prueba</span> Mapa: Google Maps con la dirección exacta <span class="sol">[SOL]</span></div>
+  <div class="container" data-reveal>
+    <div style="position:relative;max-width:940px;margin-inline:auto;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/9;border:1px solid var(--c-border)">
+      <img src="img/gym-bag.jpg" alt="Interior del gimnasio Solfit" loading="lazy" style="width:100%;height:100%;object-fit:cover;filter:brightness(.55)">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px">
+        <button class="btn btn--primary" style="width:84px;height:84px;border-radius:50%;padding:0" onclick="toast('Video de Sol pendiente de grabar.')" aria-label="Reproducir"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+        <h3 style="color:var(--c-text)">Sol te cuenta el método</h3>
+        <small class="tag-demo">TODO: grabar video de 1 a 2 min</small>
       </div>
     </div>
+    <div class="center" style="margin-top:var(--s-5)"><a class="btn btn--primary" href="#cursos">Ver los cursos</a></div>
   </div>
 </section>
 
-<section class="alt" id="online">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Online</span><h2>Entrenamiento online</h2></div>
-    <div class="grid g3">
-      <div class="card lift reveal"><h3>Qué incluye</h3><p><span class="sol">[SOL: definir si es asesoría con ella o el catálogo a $19.990 al mes]</span></p></div>
-      <div class="card lift reveal"><h3>Cómo funciona</h3><p>Entras a la app, sigues tu plan y registras tu avance. <span class="sol">[SOL: detallar]</span></p></div>
-      <div class="card lift reveal"><h3>Empieza</h3><p class="demo-tag" style="margin:0 0 8px">Precio: <span class="sol">[SOL: precio visible, o «desde $___»]</span></p><p>Escríbenos y te contamos las opciones.</p><a class="btn sm" href="https://wa.me/56900000000?text=Hola%2C%20quiero%20entrenar%20online">Consultar por WhatsApp</a> <span class="sol">[SOL: número]</span></div>
+<!-- MARQUEE -->
+<div class="marq" aria-hidden="true"><div class="marq__t">
+  <span class="ac">Entrenamiento</span><span>Nutrición</span><span>Descanso</span><span>Mentalidad</span>
+  <span class="ac">Entrenamiento</span><span>Nutrición</span><span>Descanso</span><span>Mentalidad</span>
+  <span class="ac">Entrenamiento</span><span>Nutrición</span><span>Descanso</span><span>Mentalidad</span>
+  <span class="ac">Entrenamiento</span><span>Nutrición</span><span>Descanso</span><span>Mentalidad</span>
+</div></div>
+
+<!-- CURSOS -->
+<section class="section" id="cursos">
+  <div class="container center head" data-reveal>
+    <span class="eyebrow">Cursos online</span>
+    <h2>Compra por zona</h2>
+    <p class="lead">Pago único, acceso 12 meses. Se activa solo en tu app.</p>
+  </div>
+  <div class="container courses">
+    <article class="course" data-reveal style="--i:0"><div class="cov"><img src="img/gym-dumbbells.jpg" alt="Curso de tren superior" loading="lazy"><span class="zt">Tren superior</span></div><div class="cb"><h3>Tren superior</h3><p>Pecho, espalda, hombros y brazos.</p><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Rutina por semanas</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Video de cada ejercicio</li></ul><div class="cf"><div class="pr"><!-- TODO: precio -->Pronto<small>Pago único</small></div><button class="btn btn--primary btn--sm" style="width:auto" onclick="buy('Curso Tren superior')">Comprar</button></div></div></article>
+    <article class="course" data-reveal style="--i:1"><div class="cov"><img src="img/gym-legpress.jpg" alt="Curso de tren inferior" loading="lazy"><span class="zt">Tren inferior</span></div><div class="cb"><h3>Tren inferior</h3><p>Piernas completas, fuerza y control.</p><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Rutina por semanas</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Video de cada ejercicio</li></ul><div class="cf"><div class="pr"><!-- TODO: precio -->Pronto<small>Pago único</small></div><button class="btn btn--primary btn--sm" style="width:auto" onclick="buy('Curso Tren inferior')">Comprar</button></div></div></article>
+    <article class="course" data-reveal style="--i:2"><div class="cov"><img src="img/gym-smith.jpg" alt="Curso de glúteo" loading="lazy"><span class="zt">Glúteo</span></div><div class="cb"><h3>Glúteo</h3><p>Hipertrofia y forma, carga progresiva.</p><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Rutina por semanas</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Video de cada ejercicio</li></ul><div class="cf"><div class="pr"><!-- TODO: precio -->Pronto<small>Pago único</small></div><button class="btn btn--primary btn--sm" style="width:auto" onclick="buy('Curso Glúteo')">Comprar</button></div></div></article>
+    <article class="course" data-reveal style="--i:0"><div class="cov"><img src="img/gym-climber.jpg" alt="Curso de core" loading="lazy"><span class="zt">Core</span></div><div class="cb"><h3>Core y abdomen</h3><p>Centro fuerte y mejor postura.</p><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Rutina por semanas</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Video de cada ejercicio</li></ul><div class="cf"><div class="pr"><!-- TODO: precio -->Pronto<small>Pago único</small></div><button class="btn btn--primary btn--sm" style="width:auto" onclick="buy('Curso Core y abdomen')">Comprar</button></div></div></article>
+    <article class="course" data-reveal style="--i:1"><div class="cov"><img src="img/gym-rack.jpg" alt="Curso full body" loading="lazy"><span class="zt">Full body</span></div><div class="cb"><h3>Full body</h3><p>Cuerpo entero, casa o gimnasio.</p><ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Rutina por semanas</li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5L20 7"/></svg>Video de cada ejercicio</li></ul><div class="cf"><div class="pr"><!-- TODO: precio -->Pronto<small>Pago único</small></div><button class="btn btn--primary btn--sm" style="width:auto" onclick="buy('Curso Full body')">Comprar</button></div></div></article>
+    <article class="course pack" data-reveal><div class="in"><div><span class="eyebrow" style="color:var(--c-accent)">La mejor opción</span><h3>Pack completo</h3><p>Todos los cursos, todos los ejercicios. Un solo pago.</p></div><div><div class="pr" style="margin-bottom:var(--s-3)"><!-- TODO: precio -->Pronto<small>Acceso 12 meses</small></div><button class="btn btn--primary" onclick="buy('Pack completo')">Llevar el pack</button></div></div></article>
+  </div>
+  <div class="container aud">
+    <div class="ok" data-reveal><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg>Para ti si</h3><ul><li>Entrenas sin ver resultados</li><li>Quieres bajar grasa sin perder músculo</li><li>Prefieres un plan medido</li></ul></div>
+    <div class="no" data-reveal style="--i:1"><h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg>No es para ti si</h3><ul><li>Buscas una dieta milagro</li><li>Quieres resultados en una semana</li><li>No vas a registrar tu avance</li></ul></div>
+  </div>
+</section>
+
+<!-- CÓMO PAGAR -->
+<section class="section section--deep" id="compra">
+  <div class="container center head" data-reveal>
+    <span class="eyebrow">Cómo pagar</span>
+    <h2>Simple y seguro</h2>
+  </div>
+  <div class="container steps">
+    <div class="step" data-reveal style="--i:0"><b>1</b><h3>Elige tu curso o plan</h3><p>Revisa el total antes de pagar.</p></div>
+    <div class="step" data-reveal style="--i:1"><b>2</b><h3>Paga con Mercado Pago</h3><p>Tarjeta, débito o transferencia.</p></div>
+    <div class="step" data-reveal style="--i:2"><b>3</b><h3>Crea tu cuenta</h3><p>Con el mismo correo del pago.</p></div>
+    <div class="step" data-reveal style="--i:3"><b>4</b><h3>Entra y entrena</h3><p>Tu plan queda activo al tiro.</p></div>
+  </div>
+  <div class="pay-marq" aria-hidden="true"><div class="marq__t">
+    <span class="ac">Pago seguro</span><span>Crédito</span><span>Débito</span><span>Transferencia</span><span>Mercado Pago</span>
+    <span class="ac">Pago seguro</span><span>Crédito</span><span>Débito</span><span>Transferencia</span><span>Mercado Pago</span>
+    <span class="ac">Pago seguro</span><span>Crédito</span><span>Débito</span><span>Transferencia</span><span>Mercado Pago</span>
+    <span class="ac">Pago seguro</span><span>Crédito</span><span>Débito</span><span>Transferencia</span><span>Mercado Pago</span>
+  </div></div>
+  <p class="pay-fine container">No guardamos los datos de tu tarjeta. ¿Pagaste con otro correo? Te lo vinculamos por WhatsApp.</p>
+</section>
+
+<!-- APP -->
+<section class="section" id="app">
+  <div class="container app">
+    <div data-reveal>
+      <span class="eyebrow">La app Solfit</span>
+      <h2 style="font-size:clamp(2rem,5vw,3.4rem);margin:var(--s-2) 0 var(--s-5)">Incluida en todos los planes</h2>
+      <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h3>Arma tu mes</h3><p>Agendas tus entrenamientos y sigues tu planificación.</p></div></div>
+      <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20V10M10 20V4M17 20v-7"/></svg></div><div><h3>Resumen diario</h3><p>Entrenamientos, agua, nutrición y racha, de un vistazo.</p></div></div>
+      <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></div><div><h3>Evaluación corporal</h3><p>Con historial y video de cada ejercicio.</p></div></div>
+      <div class="feat"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><h3>Chat con Sol</h3><p>Hablas directo con tu coach desde la app.</p></div></div>
+      <p class="appn">Entras en app.solfitonline.com con el mismo correo de tu compra.</p>
+    </div>
+    <div data-reveal>
+      <img class="phones-img" src="img/phones.png" alt="App Solfit en el teléfono" loading="lazy">
     </div>
   </div>
 </section>
 
-<section id="cursos">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Cursos</span><h2>Cursos: lista de espera</h2><p class="lead">Estamos preparando cursos para entrenar a tu ritmo. <span class="sol">[SOL: una línea de qué viene]</span></p></div>
-    <div class="grid g3" style="margin-bottom:22px">
-      <div class="card course reveal"><span class="lock" aria-hidden="true">🔒</span><span class="pill">Próximamente</span><h3 style="margin-top:12px">Curso 1 <span class="sol">[SOL: nombre]</span></h3></div>
-      <div class="card course reveal"><span class="lock" aria-hidden="true">🔒</span><span class="pill">Próximamente</span><h3 style="margin-top:12px">Curso 2 <span class="sol">[SOL: nombre]</span></h3></div>
-      <div class="card course reveal"><span class="lock" aria-hidden="true">🔒</span><span class="pill">Próximamente</span><h3 style="margin-top:12px">Curso 3 <span class="sol">[SOL: nombre]</span></h3></div>
+<!-- TESTIMONIOS -->
+<section class="section section--deep">
+  <div class="container center head" data-reveal>
+    <span class="eyebrow">Resultados reales</span>
+    <h2>Lo que dicen</h2>
+  </div>
+  <div class="container tst">
+    <article><div class="stars">★★★★★</div><blockquote>"Por fin vi cambios reales en la balanza y en la fuerza."</blockquote><div class="who"><span class="av">MP</span><div><div class="nm"><!-- TODO: nombre -->Alumna</div><div class="res"><!-- TODO: resultado -->Resultado</div></div></div></article>
+    <article><div class="stars">★★★★★</div><blockquote>"Ver mi progreso en la app me mantuvo constante."</blockquote><div class="who"><span class="av">JR</span><div><div class="nm"><!-- TODO: nombre -->Alumno</div><div class="res"><!-- TODO: resultado -->Resultado</div></div></div></article>
+    <article><div class="stars">★★★★★</div><blockquote>"Entreno online y siento que tengo a mi coach al lado."</blockquote><div class="who"><span class="av">CS</span><div><div class="nm"><!-- TODO: nombre -->Alumna</div><div class="res"><!-- TODO: resultado -->Resultado</div></div></div></article>
+  </div>
+  <p class="tnote container"><span class="tag-demo">Ejemplos</span> Se reemplazan por reales, con nombre, foto y permiso.</p>
+</section>
+
+<!-- MÉTODO -->
+<section class="section">
+  <div class="container center head" data-reveal>
+    <span class="eyebrow">El método Solfit</span>
+    <h2>Cuatro frentes, un sistema</h2>
+  </div>
+  <div class="container pillars">
+    <div class="pillar" data-reveal style="--i:0"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg><h3>Entrenamiento</h3><p>Progresión con video de técnica.</p></div>
+    <div class="pillar" data-reveal style="--i:1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20C4 10 12 4 20 4c0 10-8 16-16 16z"/><path d="M4 20C8 16 12 12 17 9"/></svg><h3>Nutrición</h3><p>Hábitos simples, sin dietas imposibles.</p></div>
+    <div class="pillar" data-reveal style="--i:2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M16.8 4.3l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z"/></svg><h3>Descanso</h3><p>Recuperar también es entrenar.</p></div>
+    <div class="pillar" data-reveal style="--i:3"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-4 10.5c.6.5 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><h3>Mentalidad</h3><p>Constancia sobre motivación.</p></div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section section--deep">
+  <div class="container center head" data-reveal>
+    <span class="eyebrow">En el gimnasio</span>
+    <h2>Equipamiento de verdad</h2>
+  </div>
+  <div class="container gal" data-reveal>
+    <figure><img src="img/gym-rack.jpg" alt="Estación funcional Force G4" loading="lazy"><figcaption><b>Estación funcional</b><small>Force G4, poleas y multipower</small></figcaption></figure>
+    <figure><img src="img/gym-legpress.jpg" alt="Prensa de piernas" loading="lazy"><figcaption><b>Prensa</b><small>Carga progresiva</small></figcaption></figure>
+    <figure><img src="img/gym-smith.jpg" alt="Máquina Smith" loading="lazy"><figcaption><b>Smith</b><small>Guiado y seguro</small></figcaption></figure>
+    <figure><img src="img/gym-dumbbells.jpg" alt="Mancuernas hexagonales" loading="lazy"><figcaption><b>Mancuernas</b><small>Hasta 40 kg</small></figcaption></figure>
+    <figure><img src="img/gym-climber.jpg" alt="Ski erg y zona funcional" loading="lazy"><figcaption><b>Cardio</b><small>Ski erg e intervalos</small></figcaption></figure>
+  </div>
+</section>
+
+<!-- PRESENCIAL (cream) -->
+<section class="section section--light" id="presencial">
+  <div class="container center head" data-reveal>
+    <span class="eyebrow">Solfit Gym · Las Trancas</span>
+    <h2>Planes y pases</h2>
+  </div>
+  <div class="container plans">
+    <div class="plan" data-reveal style="--i:0"><span class="k">Entrena por tu cuenta</span><h3>Open Gym</h3><p class="d">Acceso libre con tu calendario en la app.</p><div class="u"></div><div class="pr">$39.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Open Gym','$39.000','Plan mensual')">Elegir</button></div>
+    <div class="plan hot" data-reveal style="--i:1"><span class="k">Con guía de Sol</span><h3>Open Gym + Asesoría</h3><p class="d">Rutina diseñada y ajustada según tu evaluación.</p><div class="u">Cupos limitados por agenda</div><div class="pr">$55.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Open Gym + Asesoría','$55.000','Plan mensual')">Elegir</button></div>
+    <div class="plan" data-reveal style="--i:2"><span class="k">8 clases al mes</span><h3>Grupal</h3><p class="d">Martes y jueves 9:00 y 10:30, viernes 10:30.</p><div class="u">Grupos reducidos</div><div class="pr">$75.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado grupal','$75.000','Plan mensual')">Elegir</button></div>
+    <div class="plan" data-reveal style="--i:0"><span class="k">Tu coach para ti</span><h3>1 a 1</h3><p class="d">Entrenamiento personal, uno a uno con Sol.</p><div class="u">Muy pocos cupos</div><div class="pr">$200.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado 1 a 1','$200.000','Plan mensual')">Elegir</button></div>
+    <div class="plan" data-reveal style="--i:1"><span class="k">Para dos personas</span><h3>2 x 1</h3><p class="d">Entrenamiento personalizado para dos.</p><div class="u">Muy pocos cupos</div><div class="pr">$250.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado 2 x 1','$250.000','Plan mensual')">Elegir</button></div>
+    <div class="plan" data-reveal style="--i:2"><span class="k">Online</span><h3>Plan Online</h3><p class="d">Entrena guiado desde casa, con la app.</p><div class="u">Desde otra ciudad</div><div class="pr">$19.990 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Plan Online','$19.990','Suscripción mensual')">Empezar</button></div>
+  </div>
+  <div class="container center" style="margin-top:var(--s-6)"><span class="eyebrow">Por día o semana</span><h3 style="color:var(--c-bg-deep);font-size:1.8rem;margin-top:var(--s-1)">Pases</h3></div>
+  <div class="container pases p2">
+    <div class="pase"><button onclick="buy('Pase diario','$8.000','Pase de 1 día')"><span class="pl">Diario<small>Un día</small></span><span class="pp">$8.000</span></button></div>
+    <div class="pase"><button onclick="buy('Clase grupal personalizada','$10.000','Clase grupal de 1 día')"><span class="pl">Clase grupal<small>Personalizada</small></span><span class="pp">$10.000</span></button></div>
+  </div>
+  <div class="container center" style="margin-top:var(--s-6)"><span class="eyebrow">Plan Online</span><h3 style="color:var(--c-bg-deep);font-size:1.8rem;margin-top:var(--s-1)">Membresías online</h3></div>
+  <div class="container pases p4">
+    <div class="pase"><button onclick="buy('Online mensual','$19.990','Suscripción mensual')"><span class="pl">Mensual<small>1 mes</small></span><span class="pp">$19.990</span></button></div>
+    <div class="pase"><button onclick="buy('Online trimestral','$50.990','Suscripción trimestral')"><span class="pl">Trimestral<small>3 meses · 15% dto.</small></span><span class="pp">$50.990</span></button></div>
+    <div class="pase"><button onclick="buy('Online semestral','$95.990','Suscripción semestral')"><span class="pl">Semestral<small>6 meses · 20% dto.</small></span><span class="pp">$95.990</span></button></div>
+    <div class="pase"><button onclick="buy('Online anual','$149.990','Suscripción anual')"><span class="pl">Anual<small>12 meses · 40% dto.</small></span><span class="pp">$149.990</span></button></div>
+  </div>
+  <div class="container"><div class="place" data-reveal>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Valle+Las+Trancas,+Pinto,+Chile" target="_blank" rel="noopener" aria-label="Ver Solfit Gym en Google Maps">
+      <img src="img/mapa.jpg" alt="Mapa de Las Trancas, Pinto, Ñuble" loading="lazy">
+      <span class="see">Ver en Google Maps</span>
+    </a>
+    <div class="info">
+      <h3>Solfit Gym</h3>
+      <p class="ad">Las Trancas, Pinto, Ñuble · Gimnasio físico</p>
+      <div class="hours"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div style="text-align:left"><span>Horario</span><b>8:30 a 21:00 hrs</b></div></div>
+      <a class="btn btn--primary btn--sm" style="width:auto" href="https://www.google.com/maps/search/?api=1&query=Valle+Las+Trancas,+Pinto,+Chile" target="_blank" rel="noopener">Cómo llegar</a>
     </div>
-
-    <!-- Vitrina del curso: preview, temario, quien lo ensena, para quien es -->
-    <div class="showcase reveal">
-      <div>
-        <h3>Mira cómo se enseña</h3>
-        <div class="ph vid">
-          <video controls preload="none" playsinline poster="assets/curso-poster.jpg" aria-label="Avance gratuito del curso"><source src="assets/curso-preview.mp4" type="video/mp4"></video>
-          <div class="cap"><span class="demo-tag">Espacio de video</span> <span class="sol">[SOL: avance gratis de 30-60 s → assets/curso-preview.mp4]</span></div>
-        </div>
-        <p style="margin-top:14px"><strong>Lo enseña Sol.</strong> <span class="sol">[SOL: credencial clave en una línea]</span></p>
-      </div>
-      <div>
-        <h3>Temario módulo por módulo</h3>
-        <details open><summary>Módulo 1 <span class="sol">[SOL: título]</span></summary><p><span class="sol">[SOL: clases del módulo]</span></p></details>
-        <details><summary>Módulo 2 <span class="sol">[SOL: título]</span></summary><p><span class="sol">[SOL: clases del módulo]</span></p></details>
-        <details><summary>Módulo 3 <span class="sol">[SOL: título]</span></summary><p><span class="sol">[SOL: clases del módulo]</span></p></details>
-        <div class="fit">
-          <div><strong>✔ Es para ti si…</strong><br><span class="sol">[SOL: perfil ideal]</span></div>
-          <div><strong>✖ No es para ti si…</strong><br><span class="sol">[SOL: quién no]</span></div>
-        </div>
-        <p class="notice" style="margin-top:14px"><strong>Garantía:</strong> <span class="sol">[SOL/JOSÉ: ej. «si el primer módulo no te sirve, te cambiamos de programa». Solo si se puede cumplir]</span></p>
-      </div>
-    </div>
-    <p class="notice"><strong>Acceso por 12 meses desde la compra.</strong></p>
-    <form id="waitlist" class="card" style="max-width:620px;margin-top:22px" novalidate>
-      <h3>Únete y recibe un reto gratis de 7 días</h3>
-      <label for="wl-contacto">Correo o WhatsApp</label>
-      <input type="text" id="wl-contacto" name="contacto" autocomplete="email" required>
-      <div class="check">
-        <input type="checkbox" id="wl-consent" name="consent">
-        <label for="wl-consent">Acepto que SOLFIT use mi correo o WhatsApp para avisarme del lanzamiento de los cursos y enviarme el reto gratis de 7 días. Puedo retirar mi consentimiento cuando quiera.</label>
-      </div>
-      <button class="btn big" type="submit">Anotarme</button>
-      <p id="wl-msg" role="status" style="margin:10px 0 0"></p>
-    </form>
-  </div>
+  </div></div>
 </section>
 
-<section class="alt" id="app">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">La app</span><h2>Tu plan en el bolsillo</h2><p class="lead">Incluida en todos los planes.</p></div>
-    <div class="ph tilt reveal" style="min-height:300px;max-width:640px">
-      <img class="real" src="assets/app-mockup.png" alt="La app de SOLFIT" onerror="this.remove()">
-      <svg class="art" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="640" height="300" fill="#1b503c"/>
-        <rect x="260" y="20" width="120" height="260" rx="18" fill="#0f2f23" stroke="#7da57a" stroke-width="3"/>
-        <rect x="274" y="50" width="92" height="14" rx="4" fill="#f7941d"/><rect x="274" y="76" width="70" height="8" rx="3" fill="#7da57a"/>
-        <rect x="274" y="100" width="92" height="40" rx="8" fill="#256a4e"/><rect x="274" y="148" width="92" height="40" rx="8" fill="#256a4e"/><rect x="274" y="196" width="60" height="40" rx="8" fill="#f7941d"/>
-      </svg>
-      <div class="cap"><span class="demo-tag">Imagen de prueba</span> Aquí va el mockup real de la app <span class="sol">[JOSÉ]</span></div>
+<!-- CONOCE A SOL -->
+<section class="section" id="sol">
+  <div class="container sol">
+    <div class="sol__ph" data-reveal><img src="img/sol.jpg" alt="Sol, entrenadora de Solfit" loading="lazy" style="object-position:center 18%"></div>
+    <div data-reveal style="--i:1">
+      <span class="eyebrow">Quién te entrena</span>
+      <p class="sol__q">"Entrenar funciona cuando pasa a ser <i>un sistema que sigues.</i>"</p>
+      <p><!-- TODO: historia de Sol -->Sol construye un acompañamiento que no termina cuando sales del gimnasio.</p>
+      <div class="chips"><span class="chip">Método de 4 pilares</span><span class="chip">Las Trancas</span><span class="chip">Salud integral</span></div>
+      <a class="btn btn--primary" href="#cursos" style="margin-top:var(--s-5)">Entrenar con Sol</a>
     </div>
   </div>
 </section>
 
-<section id="compra">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Compra</span><h2>Cómo funciona la compra</h2></div>
-    <ol class="steps">
-      <li class="reveal"><strong>Eliges</strong> tu plan</li>
-      <li class="reveal"><strong>Pagas</strong> con Mercado Pago</li>
-      <li class="reveal"><strong>Creas tu cuenta</strong> con el mismo correo del pago</li>
-      <li class="reveal"><strong>Entras</strong> a la app</li>
-    </ol>
-    <p><strong>Pago seguro con Mercado Pago.</strong></p>
-    <p class="notice">¿Usaste otro correo al pagar? Escríbenos por WhatsApp y vinculamos tu cuenta. <span class="sol">[SOL: número]</span></p>
+<!-- FAQ -->
+<section class="section section--deep" id="faq">
+  <div class="container center head" data-reveal>
+    <span class="eyebrow">Sin letra chica</span>
+    <h2>Quitemos el miedo</h2>
   </div>
-</section>
-
-<section class="alt" id="sol">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Sobre Sol</span><h2>Quién te entrena</h2></div>
-    <div class="grid g3">
-      <div class="ph reveal" style="min-height:280px">
-        <svg class="art" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="280" fill="#7da57a"/><circle cx="150" cy="105" r="48" fill="#e6efe4"/><path d="M50 280 Q150 150 250 280Z" fill="#e6efe4"/></svg>
-        <div class="cap"><span class="demo-tag">Imagen de prueba</span> Foto real <span class="sol">[SOL]</span></div>
-      </div>
-      <div class="card reveal"><h3>Historia</h3><p><span class="sol">[SOL: su historia]</span></p></div>
-      <div class="card reveal"><h3>Certificaciones</h3><p><span class="sol">[SOL: lista de certificaciones]</span></p></div>
+  <div class="container">
+    <div class="guar" data-reveal>
+      <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="19" r="13" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="19" r="8.5" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M19 19.5l3.3 3.3L29 16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 30l-3.5 11 7-3.2L24 42l3-4.2 7 3.2-3.5-11" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <div><h3>Garantía de cambio de programa</h3><p>Si el primer módulo no te sirve, te cambiamos de curso. Sin complicaciones.</p></div>
     </div>
-    <div class="ph vid reveal" style="margin-top:22px;max-width:640px">
-      <video controls preload="none" playsinline poster="assets/sol-poster.jpg" aria-label="Sol presenta su método"><source src="assets/sol-presentacion.mp4" type="video/mp4"></video>
-      <div class="cap"><span class="demo-tag">Espacio de video</span> <span class="sol">[SOL: video de 30-60 s hablando a cámara → assets/sol-presentacion.mp4]</span></div>
+    <div class="faq" data-reveal>
+      <details><summary>¿Necesito equipamiento en casa?</summary><p>Acceso a un gimnasio o equipo básico, según la zona. Donde hace falta, dejamos una variante para la casa.</p></details>
+      <details><summary>¿Puedo pausar si viajo?</summary><p>Sí. El acceso al curso es por 12 meses, avanzas a tu ritmo. En planes mensuales, nos avisas por WhatsApp.</p></details>
+      <details><summary>¿Y si no tengo gimnasio cerca?</summary><p>Los cursos online están pensados para eso: entrenas desde donde estés con la técnica en video.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Con Mercado Pago: tarjeta, débito o transferencia. No guardamos los datos de tu tarjeta.</p></details>
+      <details><summary>¿Cómo entro a la app?</summary><p>Creas tu cuenta en app.solfitonline.com con el mismo correo del pago y tu plan aparece activo.</p></details>
     </div>
-    <p style="margin-top:22px"><a class="btn" href="#cursos">Unirme a la lista de cursos</a> <a class="btn ghost" href="#presencial">Ver planes presenciales</a></p>
   </div>
 </section>
 
-<!-- Testimonios: oculta hasta tener 3 a 5 con permiso escrito. Quita la clase "hidden" cuando esten. -->
-<section id="testimonios" class="hidden">
-  <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Resultados reales</span><h2>Lo que dicen nuestros alumnos</h2></div>
-    <div class="grid g3">
-      <!-- Plantilla: copiar por cada testimonio con permiso escrito (nombre, foto y resultado concreto) -->
-      <div class="card tcard"><blockquote>«[SOL: cita con resultado concreto]»</blockquote><strong>[Nombre]</strong> · [resultado y plazo]</div>
-    </div>
-    <p style="margin-top:22px"><a class="btn" href="#cursos">Quiero mis resultados</a></p>
+<!-- CTA FINAL -->
+<section class="section final">
+  <img src="img/gym-treadmill.jpg" alt="" aria-hidden="true" loading="lazy">
+  <div class="container">
+    <h2>Tu próxima sesión con <span class="ac">plan real</span></h2>
+    <p class="lead">Elige tu curso o plan y empieza a entrenar con método.</p>
+    <a class="btn btn--primary" href="#cursos">Quiero mi plan</a>
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">FAQ</span><h2>Preguntas frecuentes</h2></div>
-    <details><summary>Cancelación</summary><p><span class="sol">[SOL/JOSÉ: política de cancelación]</span></p></details>
-    <details><summary>Devolución y retracto</summary><p><span class="sol">[JOSÉ: texto legal, coherente con Términos y Devoluciones]</span></p></details>
-    <details><summary>¿Qué pasa con las clases del grupal que no uso?</summary><p><span class="sol">[SOL: regla de clases no usadas]</span></p></details>
-    <details><summary>¿Cómo entro a la app?</summary><p>Crea tu cuenta con el mismo correo que usaste al pagar y entra en app.solfitonline.com.</p></details>
-    <details><summary>¿Necesito equipamiento en casa?</summary><p><span class="sol">[SOL: respuesta]</span></p></details>
-    <details><summary>¿Puedo pausar si me voy de viaje?</summary><p><span class="sol">[SOL/JOSÉ: política de pausa]</span></p></details>
-    <details><summary>¿Y si no tengo gimnasio?</summary><p><span class="sol">[SOL: respuesta]</span></p></details>
-    <details><summary>¿Cuándo salen los cursos?</summary><p>Aún no hay fecha confirmada. Anótate en la lista de espera y te avisamos. <span class="sol">[SOL: fecha estimada]</span> El acceso es por 12 meses desde la compra.</p></details>
-  </div>
-</section>
-
-<section class="dark" style="text-align:center">
-  <div class="wrap reveal">
-    <h2>Empieza hoy. <span class="hl">Tu yo de mañana te lo agradece.</span></h2>
-    <p class="lead" style="margin:0 auto 22px">Un plan, una app y alguien que te guía.</p>
-    <p><a class="btn big ghost" href="#waitlist">Unirme a la lista de cursos</a></p>
-    <a class="btn big pulse" href="#caminos">Elegir mi plan</a>
-  </div>
-</section>
-
-</main>
-
+<!-- FOOTER -->
 <footer>
-  <div class="wrap cols">
+  <div class="container foot">
     <div>
-      <strong>SOLFIT</strong>
-      <p><a href="https://wa.me/56900000000">WhatsApp</a> <span class="sol">[SOL: número]</span><br>
-      <a href="https://instagram.com/solfitgym">Instagram @solfitgym</a></p>
+      <svg viewBox="0 0 120 94" fill="none" aria-hidden="true" style="height:48px;color:var(--c-text);margin-bottom:12px">
+        <line x1="8" y1="62" x2="112" y2="62" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="12" y="46" width="5" height="32" rx="1.5" fill="currentColor"/><rect x="20" y="50" width="4" height="24" rx="1.5" fill="currentColor"/><rect x="26" y="54" width="3.5" height="16" rx="1.5" fill="currentColor"/><rect x="103" y="46" width="5" height="32" rx="1.5" fill="currentColor"/><rect x="96" y="50" width="4" height="24" rx="1.5" fill="currentColor"/><rect x="90.5" y="54" width="3.5" height="16" rx="1.5" fill="currentColor"/><g stroke="#62C6CB" stroke-width="3" stroke-linecap="round"><line x1="82.6" y1="53.8" x2="94.8" y2="49.4"/><line x1="78.4" y1="46.6" x2="88.3" y2="38.2"/><line x1="72" y1="41.2" x2="78.5" y2="30"/><line x1="64.2" y1="38.4" x2="66.4" y2="25.6"/><line x1="60" y1="38" x2="60" y2="25"/><line x1="55.8" y1="38.4" x2="53.6" y2="25.6"/><line x1="48" y1="41.2" x2="41.5" y2="30"/><line x1="41.6" y1="46.6" x2="31.7" y2="38.2"/><line x1="37.4" y1="53.8" x2="25.2" y2="49.4"/></g><path d="M44 61 a16 16 0 0 1 32 0 Z" fill="#62C6CB"/><polyline points="36,84 45,73 53,81 60,71 68,81 76,73 84,84" fill="none" stroke="#9FD6D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h4>Solfit Gym</h4>
+      <p>Entrenamiento con método en Las Trancas, Pinto, Ñuble.</p>
+      <p style="margin-top:8px"><a href="#" onclick="return wa('Hola, quiero información de Solfit')">WhatsApp<!-- TODO: número real --></a> · <a href="https://instagram.com/solfitgym" target="_blank" rel="noopener">Instagram @solfitgym</a></p>
     </div>
-    <div>
-      <p>Razón social: <span class="sol">[razón social]</span><br>RUT: <span class="sol">[RUT]</span><br>Domicilio: <span class="sol">[domicilio]</span><br>Correo: <span class="sol">[correo]</span></p>
-    </div>
-    <div>
-      <p><a href="#">Privacidad</a><br><a href="#">Términos</a><br><a href="#">Devoluciones</a><br><a href="#">Borrar cuenta</a></p>
-    </div>
+    <div><h4>Legal</h4><div class="lk"><a href="#" onclick="return false">Privacidad</a><a href="#" onclick="return false">Términos</a><a href="#" onclick="return false">Devoluciones</a><a href="#" onclick="return false">Borrar cuenta</a></div></div>
   </div>
-  <div class="wrap"><p class="small">© SOLFIT. Todos los derechos reservados.</p></div>
+  <div class="container footbase"><span>© 2026 Solfit Salud Integral SpA · Las Trancas, Ñuble</span><span>Fotos: Solfit Gym</span></div>
 </footer>
 
-<a class="btn sticky-cta pulse" href="#waitlist">Unirme a la lista</a>
-<a class="wa-float" href="https://wa.me/56900000000" aria-label="Escribir por WhatsApp">WhatsApp</a>
-<div id="toast" role="status" aria-live="polite"></div>
+<!-- WhatsApp + barra fija -->
+<a class="wa" href="#" onclick="return wa('Hola, quiero información de Solfit')" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.01c-.24.68-1.42 1.3-1.95 1.34-.5.04-1.14.21-3.69-.77-3.1-1.22-5.08-4.38-5.24-4.58-.15-.2-1.26-1.67-1.26-3.19 0-1.52.8-2.27 1.08-2.58.28-.31.61-.38.81-.38.2 0 .41 0 .58.01.19.01.44-.07.69.53.24.6.83 2.07.9 2.22.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.39-.45.53-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.71.81 2.01.96.3.15.5.22.57.34.07.12.07.72-.17 1.4z"/></svg></a>
+<div class="mbar" id="mbar">
+  <div class="pr">Desde $19.990<small>por mes</small></div>
+  <a class="btn btn--primary" href="#cursos">Quiero mi plan</a>
+</div>
 
-<div id="cookies" role="dialog" aria-label="Aviso de cookies">
-  <div class="wrap">
-    <p>Usamos cookies de medición y publicidad (píxel de Meta) solo si las aceptas.</p>
-    <button class="btn sm" id="ck-yes">Aceptar</button>
-    <button class="btn ghost sm" id="ck-no">Rechazar</button>
+<!-- checkout -->
+<div class="scrim" id="scrim" onclick="closeBuy()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Resumen de compra">
+  <header><h3>Tu compra</h3><button class="xb" onclick="closeBuy()" aria-label="Cerrar">✕</button></header>
+  <div class="in">
+    <div class="sum"><span class="k" id="sK">Curso</span><div class="nm" id="sN">Curso</div><div class="ln"><span>Incluye</span><b>Cuenta en la app</b></div><div class="ln tot"><span>Total</span><b class="num" id="sT">Por confirmar</b></div></div>
+    <div class="mp"><span class="d"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 16 0c0 3-2 5-4 5s-3-1.5-3-3 .5-3 2-3"/></svg></span><div><b>Mercado Pago</b><span>Tarjeta, débito o transferencia.</span></div></div>
+    <div class="fld"><label for="fN">Nombre y apellido</label><input id="fN" type="text" placeholder="Tu nombre y apellido" autocomplete="name"></div>
+    <div class="fld"><label for="fM">Correo (el mismo para la app)</label><input id="fM" type="email" placeholder="tu@correo.cl" autocomplete="email"></div>
+    <div class="fld"><label for="fP">Teléfono (opcional)</label><input id="fP" type="tel" placeholder="+56 9 1234 5678" autocomplete="tel"></div>
+    <div class="consent">
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Protección de datos · Ley 21.719</h4>
+      <p class="expl">Usamos tu nombre, correo y teléfono solo para procesar tu compra, activar tu plan en la app y contactarte. El pago lo procesa Mercado Pago; Solfit no almacena los datos de tu tarjeta. Responsable del tratamiento: Solfit Salud Integral SpA. Puedes acceder, rectificar o eliminar tus datos cuando quieras. <a href="#" onclick="return false"><!-- TODO: página privacidad -->Ver política de privacidad</a>.</p>
+      <label><input type="checkbox" id="cConsent"><span>He leído y acepto la Política de Privacidad y autorizo el tratamiento de mis datos personales conforme a la Ley 21.719.</span></label>
+    </div>
+    <button class="btn btn--primary" id="payBtn" onclick="pay()" disabled>Ir a pagar</button>
+    <p class="fine">El cobro se procesa en Mercado Pago (crédito, débito o transferencia). No guardamos los datos de tu tarjeta.</p>
   </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- cookies -->
+<div class="ck" id="ck" role="dialog" aria-label="Cookies">
+  <div class="container"><p>Usamos cookies de medición y publicidad (píxel de Meta) solo si las aceptas.</p><button class="btn btn--primary" id="ckY">Aceptar</button><button class="btn btn--ghost" id="ckN">Rechazar</button></div>
 </div>
 
 <script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var WA='56900000000'; // TODO: número real
+  function wa(t){ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener'); return false; }
+  function toast(m,t){ var e=document.getElementById('toast'); e.textContent=m; e.classList.remove('ok','err'); if(t)e.classList.add(t); e.classList.add('show'); clearTimeout(e._h); e._h=setTimeout(function(){e.classList.remove('show');},5000); }
 
-  /* Rayos del sol (decorativo) */
-  var g=$('rays'),h='';
-  for(var i=0;i<16;i++){h+='<rect x="-4" y="-98" width="8" height="52" transform="rotate('+(i*22.5)+')"/>'}
-  g.innerHTML=h;
+  // menú
+  var menu=document.getElementById('menu'), burger=document.getElementById('burger');
+  function openMenu(){ menu.classList.add('open'); burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function closeMenu(){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  burger.onclick=openMenu; document.getElementById('ovclose').onclick=closeMenu;
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',closeMenu); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeMenu(); closeBuy(); } });
 
-  /* Menú móvil */
-  var b=$('burger'), n=$('nav');
-  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+  // header ocultar/mostrar
+  var hdr=document.getElementById('hdr'), lastY=0;
+  addEventListener('scroll',function(){ var y=scrollY; if(y>lastY&&y>400) hdr.classList.add('hide'); else hdr.classList.remove('hide'); lastY=y; },{passive:true});
 
-  /* Barra de progreso de lectura */
-  var pr=$('progress');
-  window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
-
-  /* Aparecer al hacer scroll */
-  var els=document.querySelectorAll('.reveal');
+  // reveal
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
-    els.forEach(function(e){io.observe(e)});
-  }else{els.forEach(function(e){e.classList.add('in')})}
-
-  /* Inclinación 3D suave en imágenes (solo con mouse) */
-  if(!reduce&&window.matchMedia('(hover:hover)').matches){
-    document.querySelectorAll('.tilt').forEach(function(t){
-      t.addEventListener('mousemove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='perspective(800px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg)'});
-      t.addEventListener('mouseleave',function(){t.style.transform=''});
-    });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } }); },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
   }
 
-  /* DEMO: cuenta regresiva. José/Sol: cambia LAUNCH por la fecha real (o borra la sección) */
-  var LAUNCH=null; /* fecha real, ej. new Date('2026-12-15T09:00:00-03:00'). Null = oculto */
-  function tick(){
-    var s=Math.max(0,Math.floor((LAUNCH-Date.now())/1000)),p=function(v){return v<10?'0'+v:''+v};
-    $('cd-d').textContent=p(Math.floor(s/86400));$('cd-h').textContent=p(Math.floor(s%86400/3600));
-    $('cd-m').textContent=p(Math.floor(s%3600/60));$('cd-s').textContent=p(s%60);
+  // contadores
+  (function(){
+    function run(el){ var n=parseFloat(el.getAttribute('data-count'))||0, s=el.getAttribute('data-suffix')||'', p=el.getAttribute('data-prefix')||'', d=1200, st=null;
+      function step(ts){ if(!st)st=ts; var k=Math.min((ts-st)/d,1); el.textContent=p+Math.round(n*k).toLocaleString('es-CL')+s; if(k<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step); }
+    var ns=document.querySelectorAll('[data-count]');
+    if('IntersectionObserver' in window && ns.length){ var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ run(e.target); o.unobserve(e.target); } }); },{threshold:.5}); ns.forEach(function(n){ o.observe(n); }); }
+  })();
+
+  // barra fija mobile: mostrar tras hero, ocultar en footer
+  var mbar=document.getElementById('mbar'), hero=document.getElementById('top'), foot=document.querySelector('footer');
+  if('IntersectionObserver' in window){
+    var heroOut=false, footIn=false;
+    function upd(){ mbar.classList.toggle('show', heroOut && !footIn); }
+    new IntersectionObserver(function(e){ heroOut=!e[0].isIntersecting; upd(); },{threshold:.2}).observe(hero);
+    new IntersectionObserver(function(e){ footIn=e[0].isIntersecting; upd(); }).observe(foot);
   }
-  /* Cupos reales: poner números verdaderos. null = oculto */
-  var CUPOS_TOTAL=null, CUPOS_USADOS=0;
-  if(LAUNCH){tick();setInterval(tick,1000)}else{$('cd').classList.add('hidden')}
-  if(CUPOS_TOTAL){
-    $('cupos-txt').textContent='Cupos del reto: quedan '+(CUPOS_TOTAL-CUPOS_USADOS)+' de '+CUPOS_TOTAL;
-    var cb=$('cupos-bar');
-    setTimeout(function(){cb.style.width=(CUPOS_USADOS/CUPOS_TOTAL*100)+'%'},400);
-  }else{$('cupos-txt').classList.add('hidden');$('cupos-bar').parentNode.classList.add('hidden')}
-  if(LAUNCH||CUPOS_TOTAL)$('lanzamiento').classList.remove('hidden');
 
-  /* Quiz */
-  var Q=[
-    {q:'¿Dónde prefieres entrenar?',o:[['En el gimnasio','p'],['En casa o donde esté','o'],['No lo sé aún','c']]},
-    {q:'¿Cuánta guía necesitas?',o:[['Poca, ya sé entrenar','a'],['Algo de guía','b'],['Que me acompañen en todo','c']]},
-    {q:'¿Qué te importa más?',o:[['Estar cerca y entrenar con gente','p'],['Flexibilidad de horarios','o'],['Aprender a mi ritmo','c']]}
-  ];
-  var qi=0,sc={p:0,o:0,c:0,a:0,b:0};
-  function qrender(){
-    var box=$('quiz');
-    if(qi>=Q.length){
-      var best=['p','o','c'].sort(function(x,y){return sc[y]-sc[x]})[0];
-      var r={p:['Presencial','#presencial'],o:['Online','#online'],c:['Cursos','#cursos']}[best];
-      box.innerHTML='<h3>Tu camino: '+r[0]+'</h3><p>Según tus respuestas, este es el mejor punto de partida.</p><a class="btn" href="'+r[1]+'">Ver '+r[0]+'</a> <button class="btn ghost" id="qre">Repetir</button>';
-      $('qre').onclick=function(){qi=0;sc={p:0,o:0,c:0,a:0,b:0};qrender()};
-      return;
-    }
-    var q=Q[qi];
-    box.innerHTML='<div class="qbar"><i style="width:'+(qi/Q.length*100)+'%"></i></div><h3>'+q.q+'</h3><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-k="'+o[1]+'">'+o[0]+'</button>'}).join('')+'</div>';
-    box.querySelectorAll('.opt').forEach(function(bt){bt.onclick=function(){sc[bt.dataset.k]++;qi++;qrender()}});
-  }
-  qrender();
+  // checkout
+  function buy(name,total,kind){ document.getElementById('sN').textContent=name; document.getElementById('sT').textContent=total||'Por confirmar'; document.getElementById('sK').textContent=kind||'Curso online · pago único'; var ck=document.getElementById('cConsent'); if(ck){ck.checked=false;} document.getElementById('payBtn').disabled=true; document.getElementById('drawer').classList.add('open'); document.getElementById('drawer').setAttribute('aria-hidden','false'); document.getElementById('scrim').classList.add('open'); document.body.style.overflow='hidden'; setTimeout(function(){document.getElementById('fN').focus();},300); }
+  function closeBuy(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('drawer').setAttribute('aria-hidden','true'); document.getElementById('scrim').classList.remove('open'); document.body.style.overflow=''; }
+  function pay(){ var n=document.getElementById('fN').value.trim(), m=document.getElementById('fM').value.trim();
+    if(!n){ toast('Escribe tu nombre.','err'); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){ toast('Revisa tu correo.','err'); return; }
+    if(!document.getElementById('cConsent').checked){ toast('Acepta la política de datos para continuar.','err'); return; }
+    toast('Listo. Te llevamos a Mercado Pago y te escribimos a '+m+'.','ok'); } // TODO: integrar Mercado Pago
+  (function(){ var ck=document.getElementById('cConsent'), pb=document.getElementById('payBtn'); if(ck&&pb){ ck.addEventListener('change',function(){ pb.disabled=!ck.checked; }); } })();
 
-  /* Filtro de planes */
-  var chips=document.querySelectorAll('.chip'),plans=document.querySelectorAll('#plans .plan');
-  chips.forEach(function(c){c.onclick=function(){
-    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
-    var f=c.dataset.f;
-    plans.forEach(function(p){var ok=f==='all'||p.dataset.t.split(' ').indexOf(f)>-1;p.classList.toggle('off',!ok);p.classList.toggle('glow',f!=='all'&&ok)});
-  }});
-
-  /* Avisos DEMO de actividad: claramente marcados como demostración */
-  var T=['(demo) Alguien de Las Trancas se anotó a la lista','(demo) Nueva persona en la lista de espera','(demo) Se reservó un cupo del reto de 7 días'];
-  var tt=$('toast'),ti=0;
-  function toast(){tt.textContent=T[ti++%T.length];tt.classList.add('show');setTimeout(function(){tt.classList.remove('show')},4200)}
-  /* Avisos falsos desactivados: no se muestran en la página pública */
-
-  /* Cookies: el píxel de Meta solo se carga después de aceptar */
-  var KEY='solfit_cookies', PIXEL_ID='REEMPLAZAR_PIXEL_ID';
-  function loadPixel(){
-    if(window.fbq||PIXEL_ID==='REEMPLAZAR_PIXEL_ID')return;
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init',PIXEL_ID);fbq('track','PageView');
-  }
-  var box=$('cookies'), v=null;
-  try{v=localStorage.getItem(KEY)}catch(e){}
-  if(v==='yes'){loadPixel()} else if(v!=='no'){box.style.display='block'}
-  function set(x){try{localStorage.setItem(KEY,x)}catch(e){} box.style.display='none'; if(x==='yes')loadPixel()}
-  $('ck-yes').onclick=function(){set('yes')};
-  $('ck-no').onclick=function(){set('no')};
-
-  /* Lista de espera: aún no está conectada a ningún servicio */
-  var f=$('waitlist'), msg=$('wl-msg');
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    if(!$('wl-contacto').value.trim()){msg.textContent='Escribe tu correo o WhatsApp.';return}
-    if(!$('wl-consent').checked){msg.textContent='Necesitamos tu consentimiento para anotarte.';return}
-    msg.textContent='Vista previa: el formulario aún no está conectado, no se guardó tu dato.';
-    f.reset();
-  });
-})();
+  // cookies + píxel
+  (function(){ var K='solfit_ck', P=''; /* TODO: ID píxel Meta */
+    function px(){ if(window.fbq||!P)return; !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init',P); fbq('track','PageView'); }
+    var box=document.getElementById('ck'), v=null; try{v=localStorage.getItem(K);}catch(e){}
+    if(v==='yes')px(); else if(v!=='no')box.classList.add('show');
+    function set(x){ try{localStorage.setItem(K,x);}catch(e){} box.classList.remove('show'); if(x==='yes')px(); }
+    document.getElementById('ckY').onclick=function(){set('yes');}; document.getElementById('ckN').onclick=function(){set('no');};
+  })();
 </script>
-</body>
-</html>
