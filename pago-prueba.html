@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Pago de prueba · SOLFIT</title>
+<style>
+  :root{--verde:#195039;--naranjo:#F9930B;--crema:#F7F3EA}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--crema);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1c2b24;padding:20px}
+  .caja{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:26px 22px;box-shadow:0 10px 30px rgba(25,80,57,.12)}
+  h1{margin:0 0 4px;font-size:20px;color:var(--verde)}
+  p{margin:0 0 16px;font-size:14px;line-height:1.45;color:#4a5a52}
+  .monto{font-size:34px;font-weight:800;color:var(--verde);margin:6px 0 16px}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input{width:100%;padding:12px;border:1px solid #cfd8d2;border-radius:10px;font-size:16px}
+  button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;background:var(--naranjo);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .msg{margin-top:14px;font-size:14px;min-height:1em}
+  .ok{color:#1d7a46;font-weight:700}.mal{color:#b3261e;font-weight:700}
+</style>
+</head>
+<body>
+<main class="caja">
+  <h1>Pago de prueba Transbank</h1>
+  <p>Compra de validación para habilitar Webpay. No activa ningún plan ni crea cuenta.</p>
+  <div class="monto">$50</div>
+  <div id="resultado" class="msg" role="status"></div>
+  <form id="f">
+    <label for="n">Nombre</label><input id="n" autocomplete="name" required minlength="2" maxlength="80">
+    <label for="c">Correo</label><input id="c" type="email" autocomplete="email" required maxlength="254">
+    <button id="b" type="submit">Pagar $50 con Webpay</button>
+    <div id="m" class="msg" role="alert"></div>
+  </form>
+</main>
+<script>
+(function(){
+  var FN = 'https://ghsyfjtwtsuhzvclwgoj.supabase.co/functions/v1';
+  var q = new URLSearchParams(location.search), res = document.getElementById('resultado');
+  var textos = { ok:['ok','Pago aprobado. Transbank ya puede habilitar la venta.'], rechazado:['mal','El pago fue rechazado.'],
+    anulado:['mal','El pago se anuló, no hubo cobro.'], revisar:['mal','Transbank cobró, pero quedó por revisar.'], error:['mal','No se encontró la compra.'] };
+  var p = q.get('pago');
+  if (p && textos[p]) { res.className = 'msg ' + textos[p][0]; res.textContent = textos[p][1]; }
+  // La clave viaja en el # del enlace: el navegador no la manda a ningún servidor salvo en la llamada de pago.
+  var k = (location.hash.match(/k=([A-Za-z0-9]+)/) || [])[1] || sessionStorage.getItem('tbk_k') || '';
+  var plan = (location.hash.match(/p=(online_mensual)/) || [])[1] || sessionStorage.getItem('tbk_p') || 'prueba_transbank';
+  if (k) { sessionStorage.setItem('tbk_k', k); sessionStorage.setItem('tbk_p', plan); history.replaceState(null, '', location.pathname + location.search); }
+  if (plan === 'online_mensual') {
+    document.querySelector('h1').textContent = 'Plan Online mensual (prueba)';
+    document.querySelector('.caja p').textContent = 'Compra de prueba del plan online: crea la cuenta, activa el plan y te llega el correo para elegir tu contraseña.';
+  }
+  var f = document.getElementById('f'), m = document.getElementById('m'), b = document.getElementById('b');
+  if (!k) { f.hidden = true; if (!p) res.textContent = 'Este enlace no es válido.'; return; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); m.textContent = ''; b.disabled = true; b.textContent = 'Conectando con Webpay…';
+    fetch(FN + '/webpay-iniciar', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ plan:plan, clave:k, nombre:document.getElementById('n').value, correo:document.getElementById('c').value, ruta:location.pathname }) })
+    .then(function(r){ return r.json().then(function(j){ return [r.ok, j]; }); })
+    .then(function(x){
+      if (!x[0] || !x[1].url) throw new Error(x[1].error || 'No se pudo iniciar el pago');
+      var g = document.createElement('form'); g.method = 'POST'; g.action = x[1].url;
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = 'token_ws'; i.value = x[1].token;
+      g.appendChild(i); document.body.appendChild(g); g.submit();
+    })
+    .catch(function(err){ m.className = 'msg mal'; m.textContent = err.message || 'Sin conexión'; b.disabled = false; b.textContent = 'Pagar $50 con Webpay'; });
+  });
+})();
+</script>
+</body>
+</html>
