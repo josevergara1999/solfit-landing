@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>SOLFIT · GIMNASIO · Las Trancas</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -377,7 +378,11 @@
   .consent .expl a{color:var(--c-accent);text-decoration:underline}
   .consent label{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--c-text);cursor:pointer;line-height:1.45}
   .consent label input{margin-top:2px;width:20px;height:20px;flex:0 0 auto;accent-color:var(--c-accent)}
-  .btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+    /* precios desde el panel de Sol */
+  [data-precio].upd{animation:precioIn .5s ease both}
+  @keyframes precioIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){[data-precio].upd{animation:none}}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
   .fine{font-size:.78rem;color:var(--c-muted)}
   .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);z-index:var(--z-toast);background:var(--c-cream);color:var(--c-bg-deep);padding:14px 18px;border-radius:12px;font-size:.9rem;font-weight:500;max-width:min(520px,92vw);opacity:0;pointer-events:none;transition:all var(--t-fast);border-left:4px solid var(--c-accent)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -600,19 +605,19 @@
     <h2>Planes y pases</h2>
   </div>
   <div class="container plans">
-    <div class="plan" data-reveal style="--i:0"><span class="k">Entrena por tu cuenta</span><h3>Open Gym</h3><p class="d">Acceso libre con tu calendario en la app.</p><div class="u"></div><div class="pr">$39.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Open Gym','$39.000','Plan mensual')">Elegir</button></div>
-    <div class="plan hot" data-reveal style="--i:1"><span class="k">Con guía de Sol</span><h3>Open Gym + Asesoría</h3><p class="d">Rutina diseñada y ajustada según tu evaluación.</p><div class="u">Cupos limitados por agenda</div><div class="pr">$55.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Open Gym + Asesoría','$55.000','Plan mensual')">Elegir</button></div>
-    <div class="plan" data-reveal style="--i:2"><span class="k">8 clases al mes</span><h3>Grupal</h3><p class="d">Martes y jueves 9:00 y 10:30, viernes 10:30.</p><div class="u">Grupos reducidos</div><div class="pr">$75.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado grupal','$75.000','Plan mensual')">Elegir</button></div>
-    <div class="plan" data-reveal style="--i:0"><span class="k">Tu coach para ti</span><h3>1 a 1</h3><p class="d">Entrenamiento personal, uno a uno con Sol.</p><div class="u">Muy pocos cupos</div><div class="pr">$200.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado 1 a 1','$200.000','Plan mensual')">Elegir</button></div>
-    <div class="plan" data-reveal style="--i:1"><span class="k">Para dos personas</span><h3>2 x 1</h3><p class="d">Entrenamiento personalizado para dos.</p><div class="u">Muy pocos cupos</div><div class="pr">$250.000 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado 2 x 1','$250.000','Plan mensual')">Elegir</button></div>
+    <div data-plan="open_gym" class="plan" data-reveal style="--i:0"><span class="k">Entrena por tu cuenta</span><h3>Open Gym</h3><p class="d">Acceso libre con tu calendario en la app.</p><div class="u"></div><div class="pr"><span data-precio>$39.000</span> <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Open Gym',precioDe(this),'Plan mensual')">Elegir</button></div>
+    <div data-plan="open_gym_asesoria" class="plan hot" data-reveal style="--i:1"><span class="k">Con guía de Sol</span><h3>Open Gym + Asesoría</h3><p class="d">Rutina diseñada y ajustada según tu evaluación.</p><div class="u">Cupos limitados por agenda</div><div class="pr"><span data-precio>$55.000</span> <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Open Gym + Asesoría',precioDe(this),'Plan mensual')">Elegir</button></div>
+    <div data-plan="personalizado_grupal" class="plan" data-reveal style="--i:2"><span class="k">8 clases al mes</span><h3>Grupal</h3><p class="d">Martes y jueves 9:00 y 10:30, viernes 10:30.</p><div class="u">Grupos reducidos</div><div class="pr"><span data-precio>$75.000</span> <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado grupal',precioDe(this),'Plan mensual')">Elegir</button></div>
+    <div data-plan="personalizado_1a1" class="plan" data-reveal style="--i:0"><span class="k">Tu coach para ti</span><h3>1 a 1</h3><p class="d">Entrenamiento personal, uno a uno con Sol.</p><div class="u">Muy pocos cupos</div><div class="pr"><span data-precio>$200.000</span> <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado 1 a 1',precioDe(this),'Plan mensual')">Elegir</button></div>
+    <div data-plan="personalizado_2x1" class="plan" data-reveal style="--i:1"><span class="k">Para dos personas</span><h3>2 x 1</h3><p class="d">Entrenamiento personalizado para dos.</p><div class="u">Muy pocos cupos</div><div class="pr"><span data-precio>$250.000</span> <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Personalizado 2 x 1',precioDe(this),'Plan mensual')">Elegir</button></div>
     <div class="plan" data-reveal style="--i:2"><span class="k">Online</span><h3>Plan Online</h3><p class="d">Entrena guiado desde casa, con la app.</p><div class="u">Desde otra ciudad</div><div class="pr">$19.990 <span>/ mes</span></div><button class="btn btn--primary" onclick="buy('Plan Online','$19.990','Suscripción mensual')">Empezar</button></div>
   </div>
   <div class="container center" style="margin-top:var(--s-6)"><span class="eyebrow">Por día o semana</span><h3 style="color:var(--c-bg-deep);font-size:1.8rem;margin-top:var(--s-1)">Pases</h3></div>
   <div class="container pases p4">
-    <div class="pase"><button onclick="buy('Pase diario','$8.000','Pase de 1 día')"><span class="pl">Diario<small>Un día</small></span><span class="pp">$8.000</span></button></div>
-    <div class="pase"><button onclick="buy('Pase semanal','$20.000','Pase de 1 semana')"><span class="pl">Semanal<small>Una semana</small></span><span class="pp">$20.000</span></button></div>
-    <div class="pase"><button onclick="buy('Pase 2 semanas','$30.000','Pase de 2 semanas')"><span class="pl">2 semanas<small>Catorce días</small></span><span class="pp">$30.000</span></button></div>
-    <div class="pase"><button onclick="buy('Clase grupal personalizada','$10.000','Clase grupal de 1 día')"><span class="pl">Clase grupal<small>Personalizada</small></span><span class="pp">$10.000</span></button></div>
+    <div class="pase" data-plan="pase_diario"><button onclick="buy('Pase diario',precioDe(this),'Pase de 1 día')"><span class="pl">Diario<small>Un día</small></span><span class="pp" data-precio>$8.000</span></button></div>
+    <div class="pase" data-plan="pase_semanal"><button onclick="buy('Pase semanal',precioDe(this),'Pase de 1 semana')"><span class="pl">Semanal<small>Una semana</small></span><span class="pp" data-precio>$20.000</span></button></div>
+    <div class="pase" data-plan="pase_dos_semanas"><button onclick="buy('Pase 2 semanas',precioDe(this),'Pase de 2 semanas')"><span class="pl">2 semanas<small>Catorce días</small></span><span class="pp" data-precio>$30.000</span></button></div>
+    <div class="pase" data-plan="clase_grupal_suelta"><button onclick="buy('Clase grupal personalizada',precioDe(this),'Clase grupal de 1 día')"><span class="pl">Clase grupal<small>Personalizada</small></span><span class="pp" data-precio>$10.000</span></button></div>
   </div>
   <div class="container center" style="margin-top:var(--s-6)"><span class="eyebrow">Plan Online</span><h3 style="color:var(--c-bg-deep);font-size:1.8rem;margin-top:var(--s-1)">Membresías online</h3></div>
   <div class="container pases p4">
@@ -769,6 +774,25 @@
     new IntersectionObserver(function(e){ heroOut=!e[0].isIntersecting; upd(); },{threshold:.2}).observe(hero);
     new IntersectionObserver(function(e){ footIn=e[0].isIntersecting; upd(); }).observe(foot);
   }
+
+
+  // Precios de planes y pases del gimnasio desde el panel de Sol (catalogo_publico: solo códigos y precios; ningún dato de personas).
+  // Cursos y online siguen escritos en la página. Si la base no responde, quedan los precios escritos.
+  function precioDe(el){ var c=el.closest('[data-plan]'), p=c&&c.querySelector('[data-precio]'); return p?p.textContent:''; }
+  (function(){
+    var SB='https://ghsyfjtwtsuhzvclwgoj.supabase.co', K='sb_publishable__G9orkgovz_TsyFPFDrKag_kVjCK_PN';
+    function clp(n){ return '$'+Math.round(n).toLocaleString('es-CL'); }
+    function poner(el,txt){ if(!el||el.textContent===txt)return; el.textContent=txt; el.classList.remove('upd'); void el.offsetWidth; el.classList.add('upd'); }
+    function ver(el,si){ el.hidden=!si; el.style.display=si?'':'none'; }
+    function aplicar(c){
+      if(!c||!Array.isArray(c.planes))return;
+      var P={}; c.planes.forEach(function(p){ if(/^[a-z0-9_]{2,40}$/.test(p.codigo)&&typeof p.precio_clp==='number'&&p.precio_clp>0)P[p.codigo]=p.precio_clp; });
+      document.querySelectorAll('[data-plan]').forEach(function(el){ var cod=el.getAttribute('data-plan'); if(P[cod]){ poner(el.querySelector('[data-precio]'),clp(P[cod])); ver(el,true); } else ver(el,false); });
+    }
+    var ctl=window.AbortController?new AbortController():null; if(ctl)setTimeout(function(){ctl.abort();},8000);
+    fetch(SB+'/rest/v1/rpc/catalogo_publico',{method:'POST',headers:{'apikey':K,'Content-Type':'application/json'},body:'{}',signal:ctl?ctl.signal:undefined})
+      .then(function(r){ if(!r.ok)throw new Error(r.status); return r.json(); }).then(aplicar).catch(function(){});
+  })();
 
   // checkout
   function buy(name,total,kind){ document.getElementById('sN').textContent=name; document.getElementById('sT').textContent=total||'Por confirmar'; document.getElementById('sK').textContent=kind||'Curso online · pago único'; var ck=document.getElementById('cConsent'); if(ck){ck.checked=false;} document.getElementById('payBtn').disabled=true; document.getElementById('drawer').classList.add('open'); document.getElementById('drawer').setAttribute('aria-hidden','false'); document.getElementById('scrim').classList.add('open'); document.body.style.overflow='hidden'; setTimeout(function(){document.getElementById('fN').focus();},300); }
